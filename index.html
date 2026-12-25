@@ -1,687 +1,628 @@
-<!doctype html>
-<html lang="id"><head><script src="/_sdk/c1d5809772e68e4a.telemetry_sdk.js" integrity="sha512-oT7iKGjGhNaUNlHFPgJWNnT7dfWWN1RmmFLrFQIu75q8o0FMyvJn4ub5kaVy0ohrSaHM/YBCXGqFs2ulcRJGxA=="></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OUR WEDDING PLANNER</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;display=swap" rel="stylesheet">
-  <style>
-    :root{--rose:#B97886;--blush:#D9A5AD;--cream:#FBF5F2;--ink:#493A3A;--gold:#C6A36B;--line:#ebdeda}
-    *{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--cream)}
-    h1,h2,h3,.serif{font-family:'Fraunces',serif}
-    .surface{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(73,58,58,.045)}
-    .nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;border-radius:12px;text-align:left;color:#68585a;transition:.2s}
-    .nav-btn:hover,.nav-btn.active{background:#f9e9e8;color:#8b4556}
-    .nav-btn svg{width:19px;height:19px;flex-shrink:0}
-    .action{background:var(--rose);color:#fff;border-radius:12px;padding:11px 17px;font-weight:700;min-height:44px}
-    .action:hover{background:#9f5c6b}.secondary{border:1px solid #dec8c7;border-radius:12px;padding:10px 15px;min-height:44px;background:white}
-    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #9a5969;outline-offset:2px}
-    .field{width:100%;border:1px solid #dacbc8;border-radius:11px;padding:10px 12px;background:#fff;min-height:44px}
-    .field-label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
-    .metric{font-family:'Fraunces',serif;font-size:clamp(21px,2vw,28px);font-weight:600;overflow-wrap:anywhere}
-    .badge{display:inline-block;border-radius:99px;background:#f8e9e8;color:#864e5b;padding:4px 10px;font-size:12px;font-weight:700}
-    .view{display:none}.view.active{display:block}
-    .hero-shade{background:linear-gradient(90deg,rgba(61,38,42,.90),rgba(61,38,42,.18))}
-    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid #f0e6e3;font-size:13px}th{color:#79666a;font-weight:700}
-    .tiny{font-size:12px;color:#827174}.modal-backdrop{background:rgba(37,24,27,.56)}
-    @media(max-width:767px){.desktop-side{display:none}.app-main{padding-bottom:96px}.mobile-nav{display:grid}.hero-image{min-height:275px}}
-    @media(min-width:768px){.mobile-nav{display:none}}
-    @media print{.desktop-side,.mobile-nav,.no-print,#toast,#record-dialog{display:none!important}.app-main{padding:0!important}.view:not(.active){display:none!important}body{background:white!important}.surface{box-shadow:none;break-inside:avoid}}
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Riski &amp; Fadia — 14 . 02 . 2027</title>
+  <meta name="description" content="Undangan Digital Pernikahan Riski Nur Ramadhani  & Fadia Nur Aeni — Minggu, 14 Februari 2027" />
 
-    /* Penyempurnaan responsif tahap 1 */
-    html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
-    body{width:100%;min-width:320px;overflow-x:hidden;margin:0}
-    button,input,select,textarea{font:inherit}
-    img,canvas{max-width:100%}
-    .app-main{min-width:0}
-    .surface{min-width:0}
-    .table-wrap{width:100%;max-width:100%;-webkit-overflow-scrolling:touch}
-    .table-wrap table{white-space:normal}
-    .mobile-link{color:#79666a;min-width:0;font-size:10px;line-height:1.2}
-    .mobile-link svg{width:19px;height:19px}
-    .mobile-link.active{color:#984f61;font-weight:700}
-    #more-button{color:#79666a;min-width:0;font-size:10px;line-height:1.2}
-    #more-button svg{width:19px;height:19px}
-    #more-menu{max-height:min(65vh,480px);overflow-y:auto}
-    #record-dialog>div{overscroll-behavior:contain}
-    @media(max-width:767px){
-      .app-main{padding:16px 13px 108px!important;width:100%;}
-      .app-main header{align-items:flex-start;margin-bottom:18px}
-      #page-heading{font-size:clamp(25px,7vw,34px);line-height:1.15}
-      .hero-image{min-height:250px!important;border-radius:19px}
-      .hero-image>div.relative.z-10{padding:22px!important}
-      #couple-display{font-size:clamp(27px,8vw,39px);overflow-wrap:anywhere}
-      #home-metrics,#finance-metrics,#seserahan-metrics,#guests-metrics,#report-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-      .surface{border-radius:17px}
-      .surface.p-5,.surface.p-6{padding:14px!important}
-      .metric{font-size:clamp(18px,5vw,24px)}
-      .app-main .grid.xl\:grid-cols-2{grid-template-columns:minmax(0,1fr)}
-      .app-main .grid.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .app-main .flex.flex-wrap{row-gap:9px}
-      .action,.secondary{padding:10px 12px;font-size:13px}
-      .field{min-width:0;font-size:16px}
-      .table-wrap table{min-width:610px}
-      #record-dialog{align-items:flex-end;padding:0!important}
-      #record-dialog>div{width:100%;max-width:none;max-height:88dvh;border-radius:22px 22px 0 0;padding:19px!important}
-      #form-fields{grid-template-columns:minmax(0,1fr)}
-      #form-fields>div{grid-column:1/-1}
-      #delete-dialog>div{max-width:calc(100vw - 32px)}
-      .mobile-nav{padding-bottom:max(8px,env(safe-area-inset-bottom));min-height:72px}
-      #more-menu{bottom:calc(82px + env(safe-area-inset-bottom))}
-    }
-    @media(max-width:380px){
-      .app-main{padding-left:10px!important;padding-right:10px!important}
-      .mobile-link,#more-button{font-size:9px}
-      #home-metrics,#finance-metrics{gap:7px}
-      .surface.p-5,.surface.p-6{padding:12px!important}
-    }
-    @media(min-width:768px) and (max-width:1023px){
-      .app-main{padding-left:22px!important;padding-right:22px!important}
-      .desktop-side{width:220px}
-    }
-  
-    .dt-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-    .dt-search{max-width:280px;width:100%}
-    .dt-sort{display:inline-flex;align-items:center;gap:5px;font-weight:600;text-align:left}
-    .dt-pages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
-    .dt-page{min-width:34px;min-height:34px;padding:5px 9px;border:1px solid #eadcda;border-radius:8px;background:white;color:#59494b}
-    .dt-page.active{background:#8f5964;color:white;border-color:#8f5964}
-    .dt-page:disabled{opacity:.4;cursor:not-allowed}
+  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Plus Jakarta Sans & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
-  </style>
-  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
-  
-  
-  
- </head>
- <body data-template-id="__page-root" class="w-full min-h-screen" style="background: rgb(251, 245, 242);">
-  <div class="w-full min-h-screen md:flex">
-   <aside class="desktop-side canva-sidebar w-64 shrink-0 bg-white border-r border-[#ebdeda] min-h-screen p-6">
-    <div class="mb-10"><span class="text-[#B97886] text-2xl">✦</span>
-     <p data-template-id="brand-name" class="canva-text serif font-semibold leading-tight mt-2" style="color: rgb(73, 58, 58); font-weight: 600; font-style: normal; font-size: 19px;">OUR WEDDING PLANNER</p>
-     <p data-template-id="brand-caption" class="canva-text text-xs tracking-widest uppercase mt-1" style="color: rgb(185, 120, 134); font-weight: 400; font-style: normal; font-size: 15px;">Perencana Pernikahan Terpadu</p>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- =====================================================
+       BAGIAN 1: KODE CSS (STYLESHEET)
+       ===================================================== -->
+  <link rel="stylesheet" href="Wedding_R%26F.css" />
+</head>
+
+<body class="cover-locked">
+  <!-- =====================================================
+       BAGIAN 2: STRUKTUR HTML
+       ===================================================== -->
+
+  <!-- 1. Cover / Sampul Fullscreen -->
+  <section id="cover-screen" aria-label="Sampul Undangan">
+    <img id="cover-bg-img" src="foto/sampul.jpg" class="cover-bg" alt="Sampul Pernikahan Riski dan Fadia" />
+    <div class="cover-overlay"></div>
+
+    <div class="relative z-10 mx-auto max-w-md px-6 text-center text-[#FAF7F2]">
+      <p class="text-xs font-medium uppercase tracking-[0.35em] text-[#C4AF87]">The Wedding Of</p>
+      <h1 id="cover-couple-names" class="font-script text-6xl sm:text-7xl leading-tight mt-2 text-white drop-shadow">
+        Riski &amp; Fadia
+      </h1>
+
+      <div class="ornament-divider my-3">
+        <svg class="w-4 h-4 text-[#C4AF87]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+        </svg>
+      </div>
+
+      <p id="cover-date" class="font-serif text-lg tracking-[0.18em] text-[#FAF7F2]">
+        Sabtu, 14 Agustus 2027
+      </p>
+
+      <div class="cover-guest-box mx-auto mt-8 max-w-xs rounded-2xl px-6 py-4">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#C4AF87]">Kepada Yth.</p>
+        <p class="mt-1 text-xs text-[#FAF7F2]/85">Bapak/Ibu/Saudara/i</p>
+        <p id="guest-name-display" class="mt-1.5 font-serif text-2xl font-semibold text-white">
+          Tamu Undangan
+        </p>
+      </div>
+
+      <button id="open-invitation-btn" type="button" class="btn-sage mt-7 px-8 py-3.5 text-sm tracking-wide shadow-lg">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span>Buka Undangan</span>
+      </button>
     </div>
-    <nav id="desktop-nav" aria-label="Navigasi utama" class="space-y-1"></nav>
-    <div class="mt-10 pt-5 border-t border-[#ebdeda]">
-     <p id="connection-side" class="tiny"></p>
-    </div>
-   </aside>
-   <main class="app-main w-full min-w-0 px-4 py-5 md:px-9 md:py-8">
-    <header class="flex flex-wrap gap-3 items-center justify-between mb-7">
-     <div>
-      <p data-template-id="header-eyebrow" class="canva-text text-xs font-bold uppercase tracking-[.19em]" style="color: rgb(185, 120, 134); font-weight: 400; font-style: normal; font-size: 15px;">Rencanakan hari istimewa Anda</p>
-      <h1 id="page-heading" class="text-3xl md:text-4xl mt-1">Beranda</h1>
-     </div><span id="connection-pill" class="badge" role="status"></span>
-    </header>
-    <section id="view-home" class="view active" aria-label="Dashboard">
-     <div class="relative overflow-hidden rounded-[24px] mb-6 hero-image min-h-[245px] bg-[#6e4e50]"><img data-template-id="hero-image" loading="lazy" class="canva-image absolute inset-0 w-full h-full object-cover" src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Tata meja makan romantis dengan bunga dan lilin menghadap laut saat matahari terbenam">
-      <div class="hero-shade absolute inset-0"></div>
-      <div class="relative z-10 p-7 md:p-10 text-white max-w-xl">
-       <p data-template-id="hero-kicker" class="canva-text uppercase tracking-[.2em] text-xs font-bold mb-3" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 15px;">Perjalanan menuju hari bahagia</p>
-       <h2 id="couple-display" class="text-3xl md:text-5xl leading-tight mb-2"></h2>
-       <p data-template-id="hero-tagline" class="canva-text mb-5" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 17px;">Plan Every Detail, Enjoy Every Moment.</p>
-       <div class="flex flex-wrap gap-3">
-        <span id="wedding-date-display" class="bg-white/20 rounded-full px-4 py-2 text-sm"></span><span id="countdown" class="bg-white/20 rounded-full px-4 py-2 text-sm"></span>
-       </div>
+  </section>
+
+  <!-- Tombol Musik Melayang -->
+  <button id="music-toggle-btn" type="button" aria-label="Putar atau jeda musik">
+    <svg id="music-icon-playing" class="h-5 w-5 spin-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+    </svg>
+    <svg id="music-icon-paused" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  </button>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-notification" role="status" aria-live="polite">Berhasil disalin</div>
+
+  <!-- Konten Utama -->
+  <main class="paper-texture">
+
+    <!-- 2. Hero Utama (Ringkas 1 Layar Ponsel + Gulir ke Bawah) -->
+    <section id="hero" class="hero-screen">
+      <div class="w-full max-w-md mx-auto flex flex-col items-center">
+        <!-- Ornamen Botanical Halus -->
+        <svg class="hero-ornament-top" viewBox="0 0 180 44" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 32 C50 14, 130 14, 168 32" stroke="#B8A27A" stroke-opacity="0.7" />
+          <path d="M90 21 C80 9, 70 6, 60 10 C68 18, 78 23, 90 21 Z" fill="#5F6B5D" fill-opacity="0.16" />
+          <path d="M90 21 C100 9, 110 6, 120 10 C112 18, 102 23, 90 21 Z" fill="#5F6B5D" fill-opacity="0.16" />
+          <circle cx="90" cy="21" r="2.8" fill="#B8A27A" />
+        </svg>
+
+        <span id="hero-monogram" class="hero-monogram mt-2">N&amp;R</span>
+        <p class="section-eyebrow mt-2.5">Walimatul 'Ursy</p>
+        <h2 id="hero-couple-title" class="hero-couple-title">Riski &amp; Fadia</h2>
+        <p id="hero-date-text" class="hero-date">14 . 02 . 2027</p>
       </div>
-     </div>
-     <div id="home-metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 mb-6"></div>
-     <div class="grid xl:grid-cols-2 gap-5 mb-6">
-      <div class="surface p-5">
-       <h2 class="text-xl mb-4">Pengeluaran per kategori</h2>
-       <div class="h-64">
-        <canvas id="expense-chart" aria-label="Grafik pengeluaran" role="img"></canvas>
-       </div>
+
+      <!-- Foto Arch Utama -->
+      <div class="hero-arch-wrap">
+        <img id="hero-photo" src="latar.jpg" class="hero-arch-photo" alt="Foto Riski dan Fadia melepas balon" />
       </div>
-      <div class="surface p-5">
-       <h2 class="text-xl mb-4">Alokasi anggaran</h2>
-       <div class="h-64">
-        <canvas id="budget-chart" aria-label="Grafik alokasi anggaran" role="img"></canvas>
-       </div>
-      </div>
-     </div>
-     <div class="grid xl:grid-cols-2 gap-5">
-      <div class="surface p-5">
-       <h2 class="text-xl mb-3">Transaksi terbaru</h2>
-       <div id="recent-transactions"></div>
-      </div>
-      <div class="surface p-5">
-       <h2 class="text-xl mb-3">Tugas terdekat</h2>
-       <div id="upcoming-tasks"></div>
-      </div>
-     </div>
+
+      <!-- Indikator Gulir ke Bawah -->
+      <button id="scroll-down-btn" type="button" class="scroll-hint-btn" aria-label="Gulir ke bawah">
+        <span>Gulir ke bawah</span>
+        <svg class="scroll-hint-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
     </section>
-    <section id="view-budget" class="view" aria-label="Keuangan">
-     <div id="finance-metrics" class="grid grid-cols-2 xl:grid-cols-5 gap-3 mb-5"></div>
-     <div class="surface p-5 mb-5">
-      <h2 class="text-xl mb-3">Kelola keuangan</h2>
-      <div class="flex flex-wrap gap-2 no-print"><button class="action" type="button" data-add="income">+ Uang masuk</button><button class="action" type="button" data-add="expense">+ Uang keluar</button><button class="secondary" type="button" data-add="Budget">+ Kategori anggaran</button>
-      </div>
-     </div>
-     <div class="grid xl:grid-cols-2 gap-5">
-      <div class="surface p-5">
-       <h2 class="text-xl mb-3">Transaksi</h2>
-       <div id="transactions-list"></div>
-      </div>
-      <div class="surface p-5">
-       <h2 class="text-xl mb-3">Pembagian anggaran</h2>
-       <div id="budget-list"></div>
-      </div>
-     </div>
-    </section>
-<section id="view-seserahan" class="view" aria-label="Seserahan">
-     <div id="seserahan-metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-5"></div>
-     <div class="surface p-5">
-      <div class="flex flex-wrap justify-between gap-3 mb-4">
-       <h2 class="text-xl">Daftar seserahan</h2><button class="action no-print" type="button" data-add="Seserahan">+ Tambah barang</button>
-      </div>
-      <div class="flex flex-wrap gap-2 mb-4 no-print">
-       <label class="sr-only" for="ses-search">Cari seserahan</label><input id="ses-search" class="field max-w-xs" placeholder="Cari barang atau toko"><label class="sr-only" for="ses-filter">Filter kategori</label><select id="ses-filter" class="field max-w-xs"></select><button id="ses-view-toggle" class="secondary" type="button">Tampilan kartu</button>
-      </div>
-      <div id="seserahan-list"></div>
-     </div>
-    </section>
-    <section id="view-guests" class="view" aria-label="Tamu">
-     <div id="guests-metrics" class="grid grid-cols-2 xl:grid-cols-3 gap-3 mb-5"></div>
-     <div class="surface p-5">
-      <div class="flex flex-wrap justify-between gap-3 mb-4">
-       <h2 class="text-xl">Daftar tamu</h2><button class="action no-print" type="button" data-add="Guests">+ Tambah tamu</button>
-      </div>
-      <div id="guests-list"></div>
-     </div>
-    </section>
-    <section id="view-vendors" class="view" aria-label="Vendor">
-     <div class="surface p-5">
-      <div class="flex flex-wrap justify-between gap-3 mb-4">
-       <h2 class="text-xl">Daftar vendor</h2><button class="action no-print" type="button" data-add="Vendors">+ Tambah vendor</button>
-      </div>
-      <div id="vendors-list"></div>
-     </div>
-    </section>
-    <section id="view-checklist" class="view" aria-label="Checklist">
-     <div class="surface p-5 mb-5">
-      <div class="flex flex-wrap justify-between gap-3 mb-4">
-       <h2 class="text-xl">Timeline persiapan</h2><button class="action no-print" type="button" data-add="Checklist">+ Tambah tugas</button>
-      </div>
-      <div class="h-3 rounded-full bg-[#f3e5e2] overflow-hidden">
-       <div id="task-progress" class="h-full bg-[#8EAF99] transition-all"></div>
-      </div>
-      <p id="task-progress-label" class="tiny mt-2"></p>
-     </div>
-     <div class="surface p-5" id="checklist-list"></div>
-    </section>
-    <section id="view-reports" class="view" aria-label="Laporan">
-     <div class="surface p-5 mb-5">
-      <h2 class="text-xl mb-4">Laporan per periode</h2>
-      <div class="flex flex-wrap gap-3 items-end no-print">
-       <div>
-        <label class="field-label" for="report-start">Dari tanggal</label><input id="report-start" type="date" class="field">
-       </div>
-       <div>
-        <label class="field-label" for="report-end">Sampai tanggal</label><input id="report-end" type="date" class="field">
-       </div><button id="export-csv" type="button" class="action">Unduh CSV Excel</button><button id="print-report" type="button" class="secondary">Cetak / simpan PDF</button>
-      </div>
-     </div>
-     <div id="report-metrics" class="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-5"></div>
-     <div class="surface p-5">
-      <h2 class="text-xl mb-3">Rincian laporan</h2>
-      <div id="report-detail"></div>
-     </div>
-    </section>
-    <section id="view-settings" class="view" aria-label="Pengaturan">
-     <div class="grid xl:grid-cols-2 gap-5">
-      <form id="settings-form" class="surface p-6 space-y-4">
-       <h2 class="text-xl">Detail pernikahan</h2>
-       <div>
-        <label for="partner-one" class="field-label">Nama calon suami</label><input id="partner-one" name="partner_one" class="field" required="">
-       </div>
-       <div>
-        <label for="partner-two" class="field-label">Nama calon istri</label><input id="partner-two" name="partner_two" class="field" required="">
-       </div>
-       <div>
-        <label for="wedding-date" class="field-label">Tanggal pernikahan</label><input id="wedding-date" name="wedding_date" type="date" class="field" required="">
-       </div>
-<div>
-        <label for="total-budget-setting" class="field-label">Total anggaran (Rp)</label><input id="total-budget-setting" name="total_budget" type="number" min="0" class="field" required="">
-       </div><button class="action no-print" type="submit">Simpan pengaturan</button>
-      </form>
-      <div class="surface p-6">
-       <h2 class="text-xl mb-3">Koneksi Google Spreadsheet</h2>
-       <p class="text-sm text-[#715d60] mb-5">Aplikasi di-host melalui GitHub Pages. Masukkan URL Web App Google Apps Script yang berakhiran /exec untuk menghubungkan website dengan Google Spreadsheet.</p>
-       <form id="endpoint-form" class="space-y-3">
-        <label for="endpoint-url" class="field-label">URL Web App Google Apps Script</label><input id="endpoint-url" type="url" class="field" placeholder="https://script.google.com/macros/s/.../exec">
-        <div class="flex gap-2 flex-wrap">
-         <button class="action" type="submit">Hubungkan &amp; sinkronkan</button><button id="demo-button" class="secondary" type="button">Kembali ke demo</button>
+
+    <!-- 3. Doa / Ayat Pembuka -->
+    <section id="doa" class="py-16 sm:py-20 px-5 border-y border-[#E6DDD0] bg-[#FBF9F5]">
+      <div class="mx-auto max-w-3xl text-center reveal">
+        <p class="font-serif text-2xl sm:text-3xl font-semibold text-[#5F6B5D]">
+          Assalamu’alaikum Warahmatullahi Wabarakatuh
+        </p>
+        <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5248]">
+          Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta’ala, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+        </p>
+
+        <div class="elegant-card mt-8 px-6 py-9 sm:px-10 sm:py-11">
+          <div class="ornament-divider mb-5">
+            <span class="section-eyebrow">QS. Ar-Rum : 21</span>
+          </div>
+          <p class="arabic-text">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+          </p>
+          <p class="mx-auto mt-6 max-w-2xl font-serif text-base sm:text-lg italic leading-relaxed text-[#5C5248]">
+            “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”
+          </p>
         </div>
-       </form>
-       <p id="endpoint-message" class="text-sm mt-4" role="status"></p>
-       <div class="border-t mt-6 pt-5">
-        <h3 class="text-lg mb-2">Aktivitas terbaru</h3>
-        <div id="activity-list"></div>
-       </div>
       </div>
-     </div>
     </section>
-   </main>
-  </div>
-  <nav class="mobile-nav fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#ebdeda] grid-cols-4 px-2 py-2 shadow-lg no-print" aria-label="Navigasi mobile"><button class="mobile-link flex flex-col items-center gap-1 py-2 text-xs" data-page="home" type="button"><i data-lucide="house"></i>Beranda</button> <button class="mobile-link flex flex-col items-center gap-1 py-2 text-xs" data-page="budget" type="button"><i data-lucide="wallet"></i>Keuangan</button> <button class="mobile-link flex flex-col items-center gap-1 py-2 text-xs" data-page="checklist" type="button"><i data-lucide="list-checks"></i>Persiapan</button> <button id="more-button" class="flex flex-col items-center gap-1 py-2 text-xs" type="button" aria-expanded="false" aria-controls="more-menu"><i data-lucide="ellipsis"></i>Menu</button>
-  </nav>
-  <div id="more-menu" class="hidden fixed bottom-[78px] right-3 z-30 bg-white surface p-3 w-48 shadow-xl no-print" aria-label="Menu lainnya"></div>
-  <div id="record-dialog" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-   <div class="bg-white rounded-[22px] w-full max-w-xl max-h-[90%] overflow-y-auto p-5 md:p-7">
-    <div class="flex justify-between items-center mb-5">
-     <h2 id="dialog-title" class="text-2xl"></h2><button id="close-dialog" class="secondary" type="button" aria-label="Tutup formulir">✕</button>
-    </div>
-    <form id="record-form">
-     <div id="form-fields" class="grid sm:grid-cols-2 gap-4"></div>
-     <div class="flex justify-end gap-2 mt-6">
-      <button id="cancel-dialog" class="secondary" type="button">Batal</button><button id="save-record" class="action" type="submit">Simpan</button>
-     </div>
-    </form>
-   </div>
-  </div>
-  <div id="delete-dialog" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-title">
-   <div class="surface p-6 max-w-sm w-full">
-    <h2 id="delete-title" class="text-xl mb-2">Hapus data ini?</h2>
-    <p class="text-sm mb-5">Tindakan ini tidak dapat dibatalkan.</p>
-    <div class="flex justify-end gap-2">
-     <button id="cancel-delete" class="secondary" type="button">Batal</button><button id="confirm-delete" class="action" type="button">Ya, hapus</button>
-    </div>
-   </div>
-  </div>
-  <div id="toast" class="hidden fixed top-4 right-4 z-[60] max-w-sm rounded-xl px-5 py-3 text-white shadow-xl" role="status" aria-live="polite"></div>
-  <script>
-    'use strict';
-    // Frontend GitHub Pages berkomunikasi langsung dengan Google Apps Script Web App.
-    const DEFAULT_ENDPOINT = localStorage.getItem('owp_api_endpoint') || ''; // URL Apps Script /exec
-    const HEADERS = {
-      Settings:['setting_id','partner_one','partner_two','wedding_date','savings_target','total_budget'],
-      Transactions:['transaction_id','date','type','category','description','amount','payment_method','status'],
-      Savings:['saving_id','date','saver_name','amount','target_amount','description','method'],
-      Budget:['budget_id','category','budget_amount','actual_amount','remaining_amount','percentage'],
-      Seserahan:['item_id','item_name','category','quantity','estimated_price','actual_price','store','source_url','purchase_date','status','notes'],
-      Guests:['guest_id','name','invitation_status','attendance_status'],
-      Vendors:['vendor_id','vendor_name','category','contact','whatsapp','total_price','down_payment','remaining_payment','payment_date','status'],
-      Checklist:['task_id','task_name','category','deadline','priority','status','notes'],
-      Activity_Log:['log_id','changed_at','action','sheet','record_id']
-    };
-    const ID_KEY = {Settings:'setting_id',Transactions:'transaction_id',Savings:'saving_id',Budget:'budget_id',Seserahan:'item_id',Guests:'guest_id',Vendors:'vendor_id',Checklist:'task_id'};
-    const incomeCategories=['Gaji calon suami','Gaji calon istri','Bantuan keluarga','Bonus','Hasil usaha','Pemasukan lainnya'];
-    const expenseCategories=['Gedung atau tempat acara','Catering','Dekorasi','MUA','Fotografi dan videografi','Busana pengantin','Undangan','Seserahan','Mahar','Cincin','Hiburan','Transportasi','Administrasi pernikahan','Kebutuhan lainnya'];
-    const giftCategories=['Perlengkapan ibadah','Perhiasan','Kosmetik dan skincare','Perlengkapan mandi','Pakaian','Tas dan sepatu','Makanan','Perlengkapan rumah tangga','Lainnya'];
-    const pages=[['home','Beranda','house'],['budget','Keuangan','wallet'],['seserahan','Seserahan','gift'],['guests','Daftar Tamu','users'],['vendors','Vendor','store'],['checklist','Persiapan','list-checks'],['reports','Laporan','chart-no-axes-combined'],['settings','Pengaturan','settings']];
-    const today=()=>new Date().toISOString().slice(0,10);
 
-    const demo=()=>({
-      Settings:[{setting_id:'demo-settings',partner_one:'Aditya',partner_two:'Nadia',wedding_date:'2027-06-20',total_budget:180000000}],
-      Transactions:[
-        {transaction_id:'tx1',date:'2026-10-05',type:'income',category:'Gaji calon suami',description:'Alokasi bulan Oktober',amount:15000000,payment_method:'Transfer',status:'Selesai'},
-        {transaction_id:'tx2',date:'2026-10-12',type:'income',category:'Gaji calon istri',description:'Alokasi bulan Oktober',amount:12000000,payment_method:'Transfer',status:'Selesai'},
-        {transaction_id:'tx3',date:'2026-10-18',type:'expense',category:'Catering',description:'DP catering',amount:5000000,payment_method:'Transfer',status:'DP'}
-      ],
-      Budget:[{budget_id:'bd1',category:'Catering',budget_amount:50000000},{budget_id:'bd2',category:'Dekorasi',budget_amount:30000000},{budget_id:'bd3',category:'MUA',budget_amount:15000000},{budget_id:'bd4',category:'Dokumentasi',budget_amount:25000000},{budget_id:'bd5',category:'Seserahan',budget_amount:12000000}],
-      Seserahan:[{item_id:'it1',item_name:'Perlengkapan ibadah',category:'Perlengkapan ibadah',quantity:1,estimated_price:1500000,actual_price:1200000,store:'Toko Melati',source_url:'',purchase_date:'2026-10-10',status:'Sudah dibeli',notes:''}],
-      Guests:[{guest_id:'gs1',name:'Keluarga Budi',invitation_status:'Sudah dikirim',attendance_status:'Hadir'}],
-      Vendors:[{vendor_id:'vd1',vendor_name:'Rasa Catering',category:'Catering',contact:'Ibu Rina',whatsapp:'',total_price:50000000,down_payment:5000000,remaining_payment:45000000,payment_date:'2027-05-20',status:'Dipesan'}],
-      Checklist:[{task_id:'tk1',task_name:'Menentukan anggaran dan konsep',category:'12 bulan sebelum',deadline:'2026-06-20',priority:'Tinggi',status:'Selesai',notes:''},{task_id:'tk2',task_name:'Mencari venue dan vendor',category:'9 bulan sebelum',deadline:'2026-09-20',priority:'Tinggi',status:'Belum selesai',notes:''}],
-      Activity_Log:[]
-    });
-    const CACHE_KEY='owp_local_data_v1', QUEUE_KEY='owp_pending_queue_v1';
-    let data=demo(), endpoint=DEFAULT_ENDPOINT, page='home', editing=null, deleting=null, charts={}, cardView=false, busy=false;
-    let pendingQueue=loadJSON(QUEUE_KEY,[]), queueRunning=false;
-    const dataTableState={Transactions:{page:1,query:'',sort:'date',direction:'desc'},Guests:{page:1,query:'',sort:'name',direction:'asc'}};
-    function loadJSON(key,fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback}catch(_){return fallback}}
-    function saveLocalState(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(data));localStorage.setItem(QUEUE_KEY,JSON.stringify(pendingQueue))}catch(error){console.warn('Gagal menyimpan cache lokal:',error)}}
-    function applyOperation(target,item){
-      const list=target[item.sheet];if(!Array.isArray(list))return;
-      const key=ID_KEY[item.sheet],id=item.action==='deleteRecord'?item.id:item.record?.[key];
-      const index=list.findIndex(row=>String(row[key])===String(id));
-      if(item.action==='createRecord'){if(index<0)list.push(item.record);else list[index]=item.record}
-      else if(item.action==='updateRecord'){if(index>=0)list[index]=item.record;else list.push(item.record)}
-      else if(item.action==='deleteRecord'&&index>=0)list.splice(index,1);
-    }
-    function replayPending(target){pendingQueue.forEach(item=>applyOperation(target,item));return target}
-    function pendingCount(){return pendingQueue.length}
-    function updateSyncIndicator(){
-      const label=!endpoint?'Mode demo · belum tersimpan':pendingCount()?'Tersimpan lokal · '+pendingCount()+' menunggu sinkronisasi':'Tersinkron ke Spreadsheet';
-      $('#connection-pill').textContent=label;$('#connection-side').textContent=label;
-      $('#endpoint-message').textContent=!endpoint?'Mode demo: perubahan belum tersimpan permanen.':pendingCount()?'Perubahan terbaru tersimpan di browser dan menunggu dikirim ke Spreadsheet.':'Data sudah tersinkron ke Google Spreadsheet.';
-    }
-    const $=selector=>document.querySelector(selector);
-    const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
-    const dateText=value=>value?new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T12:00:00')):'—';
-    const sum=(rows,key)=>rows.reduce((total,row)=>total+(Number(row[key])||0),0);
-    const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    const uid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
-    const setting=()=>data.Settings[0]||{};
-    function totals(){
-      const income=sum(data.Transactions.filter(r=>r.type==='income'),'amount');
-      const expense=sum(data.Transactions.filter(r=>r.type==='expense'),'amount');
-            const categoryBudget=sum(data.Budget,'budget_amount');
-      const budget=Number(setting().total_budget)||categoryBudget;
-      const balance=income-expense;
-      const budgetGap=Math.max(0,budget-income);
-      return {income,expense,balance,budget,budgetGap,completion:data.Checklist.length?data.Checklist.filter(r=>r.status==='Selesai').length/data.Checklist.length*100:0};
-    }
-    const status=(message,error=false)=>{
-      const el=$('#toast');el.textContent=message;el.style.background=error?'#a6474e':'#527e61';el.classList.remove('hidden');
-      clearTimeout(status.timer);status.timer=setTimeout(()=>el.classList.add('hidden'),4500);
-    };
-    function connection(){updateSyncIndicator()}
-    async function request(payload){
-      if(!endpoint)throw new Error('URL Google Apps Script belum diatur pada Pengaturan.');
-      const response=await fetch(endpoint,{
-        method:'POST',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify(payload)
-      });
-      if(!response.ok)throw new Error('Server API merespons '+response.status);
-      let result;
-      try{result=await response.json()}catch(_){throw new Error('Respons bukan JSON yang valid. Periksa URL /exec, izin deployment Apps Script, dan koneksi internet.')}
-      if(!result.ok)throw new Error(result.error||'Operasi API gagal.');
-      return result.data;
-    }
-    function normalize(source){const result={};for(const key of Object.keys(HEADERS))result[key]=Array.isArray(source?.[key])?source[key]:[];return result}
-    async function sync(){
-      if(endpoint){
-        const remote=normalize(await request({operation:'getData'}));
-        data=replayPending(remote);
-        saveLocalState();
-      }
-      render();
-      updateSyncIndicator();
-    }
-    async function flushQueue(){
-      if(queueRunning||!endpoint||!pendingQueue.length)return;
-      queueRunning=true;updateSyncIndicator();
-      try{
-        while(endpoint&&pendingQueue.length){
-          const item=pendingQueue[0];
-          const payload={operation:item.action,sheet:item.sheet,...(item.action==='deleteRecord'?{id:item.id}:{record:item.record})};
-          await request(payload);
-          pendingQueue.shift();
-          saveLocalState();
-          updateSyncIndicator();
-        }
-        if(!pendingQueue.length)status('Semua perubahan berhasil disinkronkan ke Spreadsheet.');
-      }catch(error){
-        console.warn('Sinkronisasi tertunda:',error);
-        status('Data sudah tersimpan di browser, tetapi sinkronisasi tertunda. Akan dicoba lagi otomatis.',true);
-      }finally{
-        queueRunning=false;updateSyncIndicator();
-      }
-    }
-    function lock(control,value){busy=value;if(control){control.disabled=value;control.style.opacity=value?'.55':'1'}$('#connection-pill').textContent=value?'Memproses…':endpoint?'Terhubung ke Spreadsheet':'Mode demo · belum tersimpan'}
-    function enqueueLocalOperation(item){
-      applyOperation(data,item);
-      if(endpoint)pendingQueue.push(item);
-    }
-    function syncSeserahanExpense(record,action){
-      const transactionId='seserahan-'+record.item_id;
-      const existing=data.Transactions.find(row=>row.transaction_id===transactionId);
-      if(action==='deleteRecord'||record.status!=='Lunas'){
-        if(existing){
-          const remove={action:'deleteRecord',sheet:'Transactions',id:transactionId,queued_at:new Date().toISOString()};
-          enqueueLocalOperation(remove);
-        }
-        return;
-      }
-      const amount=Number(record.actual_price||0)*Number(record.quantity||1);
-      if(amount<=0){status('Isi Harga aktual lebih dari 0 agar bisa dicatat sebagai pengeluaran.',true);return;}
-      const transaction={
-        transaction_id:transactionId,date:record.purchase_date||today(),type:'expense',category:'Seserahan',
-        description:'Pembelian seserahan: '+record.item_name,amount,
-        payment_method:'Tunai',status:'Lunas'
-      };
-      enqueueLocalOperation({action:existing?'updateRecord':'createRecord',sheet:'Transactions',record:transaction,queued_at:new Date().toISOString()});
-    }
-    async function mutate(sheet,action,record,control){
-      if(busy)return false;
-      const key=ID_KEY[sheet],item={action,sheet,...(action==='deleteRecord'?{id:record[key]}:{record:JSON.parse(JSON.stringify(record))}),queued_at:new Date().toISOString()};
-      enqueueLocalOperation(item);
-      if(sheet==='Seserahan')syncSeserahanExpense(record,action);
-      if(endpoint){
-        saveLocalState();
-        render();updateSyncIndicator();
-        status('Tersimpan di browser. Mengirim ke Spreadsheet di latar belakang…');
-        void flushQueue();
-        return true;
-      }
-      data.Activity_Log.unshift({log_id:uid(),changed_at:new Date().toISOString(),action,sheet,record_id:record[key]});
-      saveLocalState();render();
-      status('Perubahan diterapkan pada demo sementara.');
-      return true;
-    }
-    function metric(label,value,detail=''){return `<div class="surface p-4 md:p-5"><p class="tiny mb-2">${escapeHTML(label)}</p><p class="metric">${escapeHTML(value)}</p>${detail?`<p class="tiny mt-2">${escapeHTML(detail)}</p>`:''}</div>`}
-    function actions(sheet,id){return `<div class="flex gap-1 no-print"><button type="button" data-edit="${sheet}" data-id="${escapeHTML(id)}" class="secondary !min-h-0 !py-1 !px-2" aria-label="Edit">Edit</button><button type="button" data-delete="${sheet}" data-id="${escapeHTML(id)}" class="secondary !min-h-0 !py-1 !px-2 text-[#a6474e]" aria-label="Hapus">Hapus</button></div>`}
-    function empty(){return '<p class="text-sm text-[#827174] py-7 text-center">Belum ada data untuk ditampilkan.</p>'}
-    function table(rows,cols,sheet){
-      if(!rows.length)return empty();
-      return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${escapeHTML(c[0])}</th>`).join('')}<th class="no-print">Aksi</th></tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(([label,key,format])=>`<td>${format?format(r):escapeHTML(r[key]??'—')}</td>`).join('')}<td>${actions(sheet,r[ID_KEY[sheet]])}</td></tr>`).join('')}</tbody></table></div>`
-    }
-    function dataTable(rows,cols,sheet){
-      const state=dataTableState[sheet],pageSize=10,query=state.query.trim().toLocaleLowerCase('id-ID');
-      const filtered=rows.filter(row=>!query||cols.map(([,key])=>String(row[key]??'')).join(' ').toLocaleLowerCase('id-ID').includes(query));
-      filtered.sort((a,b)=>{
-        const av=a[state.sort]??'',bv=b[state.sort]??'',an=Number(av),bn=Number(bv);
-        let cmp=av!==''&&bv!==''&&!Number.isNaN(an)&&!Number.isNaN(bn)?an-bn:String(av).localeCompare(String(bv),'id-ID',{numeric:true,sensitivity:'base'});
-        return state.direction==='asc'?cmp:-cmp;
-      });
-      const pages=Math.max(1,Math.ceil(filtered.length/pageSize));state.page=Math.min(Math.max(1,state.page),pages);
-      const start=(state.page-1)*pageSize,visible=filtered.slice(start,start+pageSize);
-      const head=cols.map(([label,key])=>`<th><button type="button" class="dt-sort" data-dt-sort="${key}" data-dt-sheet="${sheet}">${escapeHTML(label)} <span>${state.sort===key?(state.direction==='asc'?'↑':'↓'):'↕'}</span></button></th>`).join('');
-      const body=visible.map(r=>`<tr>${cols.map(([,key,format])=>`<td>${format?format(r):escapeHTML(r[key]??'—')}</td>`).join('')}<td>${actions(sheet,r[ID_KEY[sheet]])}</td></tr>`).join('');
-      let nums='';for(let n=1;n<=pages;n++){if(n===1||n===pages||Math.abs(n-state.page)<=2)nums+=`<button type="button" class="dt-page ${n===state.page?'active':''}" data-dt-page="${n}" data-dt-sheet="${sheet}">${n}</button>`;else if(Math.abs(n-state.page)===3)nums+='<span class="tiny">…</span>'}
-      return `<div class="dt-toolbar no-print"><span class="tiny">10 data per halaman</span><input class="field dt-search" type="search" placeholder="Cari data..." aria-label="Cari data" data-dt-search="${sheet}" value="${escapeHTML(state.query)}"></div>
-      <div class="table-wrap"><table><thead><tr>${head}<th class="no-print">Aksi</th></tr></thead><tbody>${body||`<tr><td colspan="${cols.length+1}" class="text-center py-6 tiny">${query?'Data tidak ditemukan.':'Belum ada data.'}</td></tr>`}</tbody></table></div>
-      <div class="dt-toolbar no-print mt-3"><span class="tiny">Menampilkan ${filtered.length?start+1:0}–${Math.min(start+10,filtered.length)} dari ${filtered.length} data</span><div class="dt-pages"><button class="dt-page" data-dt-prev="${sheet}" ${state.page===1?'disabled':''}>‹</button>${nums}<button class="dt-page" data-dt-next="${sheet}" ${state.page===pages?'disabled':''}>›</button></div></div>`;
-    }
-    function refreshDataTable(sheet){
-      const target=sheet==='Transactions'?$('#transactions-list'):sheet==='Guests'?$('#guests-list'):null;
-      if(!target)return;
-      const html=sheet==='Transactions'
-        ?dataTable([...data.Transactions],[['Tanggal','date',r=>dateText(r.date)],['Jenis','type',r=>r.type==='income'?'Masuk':'Keluar'],['Kategori','category'],['Keterangan','description'],['Nominal','amount',r=>money(r.amount)],['Status','status']],'Transactions')
-        :dataTable([...data.Guests],[['Nama','name'],['Undangan','invitation_status'],['Kehadiran','attendance_status']],'Guests');
-      const staging=document.createElement('div');staging.innerHTML=html;
-      const oldTable=target.querySelector('.table-wrap'),newTable=staging.querySelector('.table-wrap');
-      const oldFooter=target.querySelector('.dt-toolbar.mt-3'),newFooter=staging.querySelector('.dt-toolbar.mt-3');
-      if(oldTable&&newTable)oldTable.replaceWith(newTable);else if(newTable)target.append(newTable);
-      if(oldFooter&&newFooter)oldFooter.replaceWith(newFooter);else if(newFooter)target.append(newFooter);
-    }
-    function drawChart(id,type,labels,values){
-      if(charts[id])charts[id].destroy();
-      if(!window.Chart)return;
-      charts[id]=new Chart(document.getElementById(id),{type,data:{labels,datasets:[{data:values.length?values:[0],backgroundColor:type==='doughnut'?['#B97886','#D9A5AD','#C6A36B','#8EAF99','#E4C6BA','#8D7787']: '#B97886',borderRadius:type==='bar'?6:0,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>money(ctx.parsed?.y??ctx.parsed)}}},scales:type==='doughnut'?{}:{y:{beginAtZero:true,ticks:{callback:v=>new Intl.NumberFormat('id-ID',{notation:'compact'}).format(v)}},x:{ticks:{maxRotation:30}}}}});
-    }
-    function render(){
-      refreshBudgetDerived();connection();const t=totals(),s=setting();
-      $('#couple-display').textContent=[s.partner_one,s.partner_two].filter(Boolean).join(' & ')||'Nama pasangan';
-      $('#wedding-date-display').textContent=dateText(s.wedding_date);
-      updateCountdown();
-      $('#home-metrics').innerHTML=metric('Total anggaran',money(t.budget))+metric('Uang masuk',money(t.income))+metric('Uang keluar',money(t.expense))+metric('Saldo dana tersisa',money(t.balance))+metric('Jumlah seserahan',String(data.Seserahan.length))+metric('Progress persiapan',Math.round(t.completion)+'%');
-      $('#finance-metrics').innerHTML=metric('Anggaran',money(t.budget))+metric('Pemasukan',money(t.income))+metric('Pengeluaran',money(t.expense))+metric('Saldo dana tersisa',money(t.balance),'Pemasukan dikurangi pengeluaran')+metric('Kekurangan anggaran',money(t.budgetGap),'Anggaran dikurangi pemasukan');
-      const latest=[...data.Transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
-      $('#recent-transactions').innerHTML=latest.length?latest.map(r=>`<div class="flex justify-between gap-2 py-3 border-b border-[#f0e6e3] text-sm"><span>${escapeHTML(r.description)}<br><small class="tiny">${dateText(r.date)}</small></span><strong>${r.type==='income'?'+':'−'} ${money(r.amount)}</strong></div>`).join(''):empty();
-      const next=[...data.Checklist].filter(r=>r.status!=='Selesai').sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,4);
-      $('#upcoming-tasks').innerHTML=next.length?next.map(r=>`<div class="flex justify-between gap-2 py-3 border-b border-[#f0e6e3] text-sm"><span>${escapeHTML(r.task_name)}</span><span class="tiny">${dateText(r.deadline)}</span></div>`).join(''):empty();
-      refreshDataTable('Transactions');
-      $('#budget-list').innerHTML=table(data.Budget,[['Kategori','category'],['Target','budget_amount',r=>money(r.budget_amount)],['Realisasi','actual_amount',r=>money(categorySpent(r.category))],['Sisa','remaining_amount',r=>money(Number(r.budget_amount)-categorySpent(r.category))],['Terpakai','percentage',r=>`${Math.round(Number(r.budget_amount)?categorySpent(r.category)/Number(r.budget_amount)*100:0)}%${categorySpent(r.category)>Number(r.budget_amount)?' · Melebihi anggaran':''}`]],'Budget');
-const estimated=data.Seserahan.reduce((a,r)=>a+Number(r.estimated_price||0)*Number(r.quantity||1),0),actual=data.Seserahan.reduce((a,r)=>a+Number(r.actual_price||0)*Number(r.quantity||1),0),bought=data.Seserahan.filter(r=>['Lunas','Sudah dibeli','Sudah dikemas'].includes(r.status)).length;
-      $('#seserahan-metrics').innerHTML=metric('Total estimasi',money(estimated))+metric('Total aktual',money(actual))+metric('Selisih estimasi − aktual',money(estimated-actual))+metric('Sudah disiapkan',`${bought}/${data.Seserahan.length}`);
-      renderGifts();
-      refreshDataTable('Guests');
-      $('#vendors-list').innerHTML=table(data.Vendors,[['Vendor','vendor_name'],['Kategori','category'],['Kontak','contact'],['Harga','total_price',r=>money(r.total_price)],['DP','down_payment',r=>money(r.down_payment)],['Sisa','remaining_payment',r=>money(Number(r.total_price)-Number(r.down_payment))],['Status','status']],'Vendors');
-      $('#task-progress').style.width=t.completion+'%';$('#task-progress-label').textContent=`${data.Checklist.filter(r=>r.status==='Selesai').length} dari ${data.Checklist.length} tugas selesai · ${Math.round(t.completion)}%`;
-      $('#checklist-list').innerHTML=table([...data.Checklist].sort((a,b)=>a.deadline.localeCompare(b.deadline)),[['Tugas','task_name'],['Tahap','category'],['Deadline','deadline',r=>dateText(r.deadline)],['Prioritas','priority'],['Status','status']],'Checklist');
-      $('#activity-list').innerHTML=data.Activity_Log.length?data.Activity_Log.slice(0,5).map(r=>`<p class="text-sm py-2 border-b">${escapeHTML(r.action)} · ${escapeHTML(r.sheet)}<br><span class="tiny">${escapeHTML(r.changed_at)}</span></p>`).join(''):empty();
-      if(document.activeElement?.closest('#settings-form')===null)fillSettings();
-      renderReports();renderCharts();
-    }
-    function categorySpent(category){return sum(data.Transactions.filter(r=>r.type==='expense'&&String(r.category||'').toLowerCase()===String(category||'').toLowerCase()),'amount')}
-    function refreshBudgetDerived(){
-      data.Budget.forEach(r=>{
-        r.actual_amount=categorySpent(r.category);
-        r.remaining_amount=Number(r.budget_amount||0)-r.actual_amount;
-        r.percentage=Number(r.budget_amount||0)?r.actual_amount/Number(r.budget_amount)*100:0;
-      });
-    }
-    function renderGifts(){
-      const term=$('#ses-search').value.toLowerCase(),filter=$('#ses-filter').value;
-      const rows=data.Seserahan.filter(r=>(!filter||r.category===filter)&&(`${r.item_name} ${r.store}`.toLowerCase().includes(term)));
-      $('#ses-view-toggle').textContent=cardView?'Tampilan tabel':'Tampilan kartu';
-      $('#seserahan-list').innerHTML=cardView?(rows.length?`<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">${rows.map(r=>`<article class="border border-[#ebdeda] rounded-xl p-4"><h3 class="text-lg">${escapeHTML(r.item_name)}</h3><p class="tiny">${escapeHTML(r.category)} · ${escapeHTML(r.status)}</p><p class="font-bold my-3">${money(r.actual_price||r.estimated_price)}</p><p class="tiny mb-3">Jumlah ${escapeHTML(r.quantity)} · ${escapeHTML(r.store||'Toko belum diisi')}</p>${actions('Seserahan',r.item_id)}</article>`).join('')}</div>`:empty()):table(rows,[['Barang','item_name'],['Kategori','category'],['Jumlah','quantity'],['Estimasi','estimated_price',r=>money(r.estimated_price)],['Aktual','actual_price',r=>money(r.actual_price)],['Status','status'],['Link / sumber beli','source_url',r=>r.source_url?`<a class="text-[#9b5969] underline break-all" href="${escapeHTML(r.source_url)}" target="_blank" rel="noopener noreferrer">Buka sumber</a>`:'—']],'Seserahan');
-    }
-    function renderCharts(){
-      const expense={};data.Transactions.filter(r=>r.type==='expense').forEach(r=>expense[r.category]=(expense[r.category]||0)+Number(r.amount));
-      drawChart('expense-chart','bar',Object.keys(expense),Object.values(expense));
-      drawChart('budget-chart','doughnut',data.Budget.map(r=>r.category),data.Budget.map(r=>Number(r.budget_amount)));
-}
-    const within=(r,start,end,key='date')=>(!start||r[key]>=start)&&(!end||r[key]<=end);
-    function reportRows(){
-      const start=$('#report-start').value,end=$('#report-end').value;
-      return {tx:data.Transactions.filter(r=>within(r,start,end)),gifts:data.Seserahan.filter(r=>within(r,start,end,'purchase_date'))};
-    }
-    function renderReports(){
-      const {tx,gifts}=reportRows(),income=sum(tx.filter(r=>r.type==='income'),'amount'),expense=sum(tx.filter(r=>r.type==='expense'),'amount');
-      $('#report-metrics').innerHTML=metric('Pemasukan periode',money(income))+metric('Pengeluaran periode',money(expense))+metric('Saldo periode',money(income-expense))+metric('Anggaran total',money(totals().budget))+metric('Seserahan periode',money(sum(gifts,'actual_price')));
-      const month={};tx.forEach(r=>{const k=r.date.slice(0,7);month[k]??={income:0,expense:0};month[k][r.type]+=Number(r.amount)});
-      $('#report-detail').innerHTML='<h3 class="font-bold mb-2">Keuangan bulanan</h3>'+(Object.keys(month).length?Object.entries(month).sort().map(([k,v])=>`<p class="py-2 border-b">${escapeHTML(k)} · Masuk ${money(v.income)} · Keluar ${money(v.expense)} · Saldo ${money(v.income-v.expense)}</p>`).join(''):empty())+'<h3 class="font-bold mt-6 mb-2">Transaksi periode</h3>'+table(tx,[['Tanggal','date'],['Jenis','type'],['Kategori','category'],['Keterangan','description'],['Nominal','amount',r=>money(r.amount)]],'Transactions');
-    }
-    function updateCountdown(){
-      const raw=setting().wedding_date,el=$('#countdown');
-      if(!raw){el.textContent='Tanggal belum ditentukan';return}
-      const days=Math.ceil((new Date(raw+'T00:00:00').getTime()-Date.now())/86400000);
-      el.textContent=days>0?`${days} hari lagi`:days===0?'Hari pernikahan tiba!':'Hari pernikahan telah berlalu';
-    }
-    function navigate(next){
-      page=next;document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id==='view-'+next));
-      document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===next));
-      $('#page-heading').textContent=pages.find(p=>p[0]===next)?.[1]||'Dashboard';
-      $('#more-menu').classList.add('hidden');$('#more-button').setAttribute('aria-expanded','false');
-      window.scrollTo({top:0,behavior:'smooth'});
-    }
-    const F=(key,label,type='text',options=[],required=true)=>({key,label,type,options,required});
-    function fields(sheet,kind){
-      if(sheet==='Transactions')return kind==='income'?[
-        F('date','Tanggal','date'),F('category','Kategori pemasukan','select',incomeCategories),F('source','Sumber pemasukan'),F('description','Keterangan'),F('amount','Nominal (Rp)','number'),F('payment_method','Metode pembayaran','select',['Transfer','Tunai','E-wallet'])
-      ]:[
-        F('date','Tanggal','date'),F('category','Kategori pengeluaran','select',expenseCategories),F('need','Nama kebutuhan'),F('description','Keterangan'),F('amount','Nominal (Rp)','number'),F('payment_method','Metode pembayaran','select',['Transfer','Tunai','E-wallet']),F('status','Status pembayaran','select',['Belum dibayar','DP','Lunas'])
-      ];
-      return {
-        Budget:[F('category','Kategori'),F('budget_amount','Target anggaran (Rp)','number')],
-        Seserahan:[F('item_name','Nama barang'),F('category','Kategori','select',giftCategories),F('quantity','Jumlah','number'),F('estimated_price','Estimasi harga (Rp)','number'),F('actual_price','Harga aktual (Rp)','number'),F('store','Toko / tempat pembelian','text',[],false),F('source_url','Link / sumber beli (URL)','url',[],false),F('purchase_date','Tanggal pembelian','date',[],false),F('status','Status pembayaran','select',['Belum Lunas','Lunas']),F('notes','Keterangan','textarea',[],false)],
-        Guests:[F('name','Nama tamu'),F('invitation_status','Undangan','select',['Belum dikirim','Sudah dikirim']),F('attendance_status','Kehadiran','select',['Belum konfirmasi','Hadir','Tidak hadir'])],
-        Vendors:[F('vendor_name','Nama vendor'),F('category','Kategori','select',['Catering','Dekorasi','MUA','Fotografi','Videografi','Gedung','Hiburan','Wedding Organizer']),F('contact','Nama kontak'),F('whatsapp','Nomor WhatsApp','tel',[],false),F('total_price','Harga kesepakatan (Rp)','number'),F('down_payment','DP (Rp)','number'),F('payment_date','Tanggal pembayaran','date',[],false),F('status','Status pemesanan','select',['Rencana','Dipesan','Lunas','Dibatalkan'])],
-        Checklist:[F('task_name','Nama tugas'),F('category','Tahap persiapan','select',['12 bulan sebelum','9 bulan sebelum','6 bulan sebelum','3 bulan sebelum','1 bulan sebelum','1 minggu sebelum','Lainnya']),F('deadline','Deadline','date'),F('priority','Prioritas','select',['Rendah','Sedang','Tinggi']),F('status','Status','select',['Belum selesai','Selesai']),F('notes','Catatan','textarea',[],false)]
-      }[sheet];
-    }
-    function findRecord(sheet,id){return data[sheet].find(r=>String(r[ID_KEY[sheet]])===id)}
-    function openForm(sheet,id=null,kind=null){
-      const record=id?findRecord(sheet,id):null;if(id&&!record)return status('Data tidak ditemukan.',true);
-      editing={sheet,id,kind:kind||(record?.type||null)};
-      $('#dialog-title').textContent=(id?'Edit ':'Tambah ')+({Transactions:editing.kind==='income'?'uang masuk':'uang keluar',Budget:'anggaran',Seserahan:'seserahan',Guests:'tamu',Vendors:'vendor',Checklist:'tugas'}[sheet]);
-      $('#form-fields').replaceChildren();
-      fields(sheet,editing.kind).forEach(f=>{
-        const wrap=document.createElement('div');if(f.type==='textarea')wrap.className='sm:col-span-2';
-        const label=document.createElement('label');label.className='field-label';label.htmlFor='field-'+f.key;label.textContent=f.label;
-        let input;
-        if(f.type==='select'){input=document.createElement('select');f.options.forEach(opt=>{const option=document.createElement('option');option.value=opt;option.textContent=opt;input.append(option)})}
-        else if(f.type==='textarea')input=document.createElement('textarea');
-        else{input=document.createElement('input');input.type=f.type;if(f.type==='number'){input.min='0';input.step=f.key==='quantity'||f.key==='guest_count'?'1':'any'}}
-        input.id='field-'+f.key;input.name=f.key;input.className='field';input.required=f.required;
-        input.value=(sheet==='Seserahan'&&f.key==='status'&&['Sudah dibeli','Sudah dikemas'].includes(record?.status)?'Lunas':record?.[f.key])??(f.type==='date'&&f.key==='date'?today():'');
-        wrap.append(label,input);$('#form-fields').append(wrap);
-      });
-      $('#record-dialog').classList.remove('hidden');$('#form-fields input, #form-fields select')?.focus();
-    }
-    function closeForm(){$('#record-dialog').classList.add('hidden');editing=null}
-    function fillSettings(){const s=setting();for(const key of ['partner_one','partner_two','wedding_date','total_budget'])$('#settings-form [name="'+key+'"]').value=s[key]??''}
-    function csvDownload(){
-      const {tx,gifts}=reportRows(),blocks=[
-        ['Transactions',tx],['Budget',data.Budget],['Seserahan',gifts],['Guests',data.Guests],['Vendors',data.Vendors],['Checklist',data.Checklist]
-      ];
-      const cell=value=>'"'+String(value??'').replaceAll('"','""')+'"';
-      const lines=blocks.flatMap(([name,rows])=>[[name],HEADERS[name],...rows.map(r=>HEADERS[name].map(k=>r[k]??'')),[]].map(row=>row.map(cell).join(',')));
-      const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='laporan-pernikahan-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    }
-    document.addEventListener('DOMContentLoaded',async()=>{
-      $('#desktop-nav').innerHTML=pages.map(([id,label,icon])=>`<button type="button" data-page="${id}" class="nav-btn ${id==='home'?'active':''}"><i data-lucide="${icon}"></i><span>${label}</span></button>`).join('');
-      $('#more-menu').innerHTML=pages.filter(p=>!['home','budget','checklist'].includes(p[0])).map(([id,label])=>`<button type="button" data-page="${id}" class="nav-btn">${label}</button>`).join('');
-      $('#ses-filter').innerHTML='<option value="">Semua kategori</option>'+giftCategories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-      $('#endpoint-url').value=endpoint;
-      if(window.lucide)lucide.createIcons();
-      const cached=loadJSON(CACHE_KEY,null);
-      if(cached)data=replayPending(normalize(cached));
-      render();setInterval(updateCountdown,60000);
-      if(endpoint){
-        $('#endpoint-url').value=endpoint;
-        try{await sync();void flushQueue()}catch(e){
-          // Tetap tampilkan cache lokal dan antrean perubahan jika server sedang lambat/tidak tersedia.
-          render();updateSyncIndicator();status('Menampilkan data lokal. Gagal memuat Spreadsheet: '+e.message,true);
-        }
-      }
-      window.addEventListener('online',()=>void flushQueue());
-      setInterval(()=>{if(pendingCount())void flushQueue()},30000);
-      document.addEventListener('click',e=>{
-        const nav=e.target.closest('[data-page]');if(nav)navigate(nav.dataset.page);
-        const add=e.target.closest('[data-add]');if(add)openForm(add.dataset.add==='income'||add.dataset.add==='expense'?'Transactions':add.dataset.add,null,add.dataset.add);
-        const edit=e.target.closest('[data-edit]');if(edit)openForm(edit.dataset.edit,edit.dataset.id);
-        const del=e.target.closest('[data-delete]');if(del){deleting={sheet:del.dataset.delete,id:del.dataset.id};$('#delete-dialog').classList.remove('hidden');$('#cancel-delete').focus()}
-      });
-      $('#more-button').addEventListener('click',()=>{const open=$('#more-menu').classList.toggle('hidden');$('#more-button').setAttribute('aria-expanded',String(!open))});
-      $('#close-dialog').onclick=closeForm;$('#cancel-dialog').onclick=closeForm;
-      $('#cancel-delete').onclick=()=>{$('#delete-dialog').classList.add('hidden');deleting=null};
-      $('#confirm-delete').onclick=async e=>{if(!deleting)return;const {sheet,id}=deleting,record=findRecord(sheet,id);if(!record)return;const ok=await mutate(sheet,'deleteRecord',record,e.currentTarget);if(ok){$('#delete-dialog').classList.add('hidden');deleting=null}};
-      $('#record-form').addEventListener('submit',async e=>{
-        e.preventDefault();if(!editing)return;
-        const {sheet,id,kind}=editing,old=id?findRecord(sheet,id):null,record={...(old||{})};
-        for(const f of fields(sheet,kind)){const value=e.currentTarget.elements[f.key].value.trim();if(f.required&&!value)return status('Lengkapi '+f.label+'.',true);record[f.key]=f.type==='number'?Number(value||0):value;if(f.type==='number'&&record[f.key]<0)return status('Nominal dan jumlah tidak boleh negatif.',true)}
-        if(sheet==='Transactions'){record.type=kind;if(kind==='income'){record.description=[record.source,record.description].filter(Boolean).join(' — ');delete record.source}else{record.description=[record.need,record.description].filter(Boolean).join(' — ');delete record.need}}
-        if(sheet==='Guests'&&record.guest_count<1)return status('Jumlah orang minimal 1.',true);
-        if(sheet==='Seserahan'&&record.quantity<1)return status('Jumlah barang minimal 1.',true);
-        if(sheet==='Seserahan'&&record.status==='Lunas'&&Number(record.actual_price||0)<=0)return status('Isi Harga aktual lebih dari 0 untuk barang yang berstatus Lunas.',true);
-        if(sheet==='Seserahan'&&record.source_url&&!/^https?:\/\//i.test(record.source_url))return status('Link sumber beli harus diawali http:// atau https://.',true);
-        if(sheet==='Vendors'){if(record.down_payment>record.total_price)return status('DP tidak boleh melebihi harga kesepakatan.',true);record.remaining_payment=record.total_price-record.down_payment}
-        if(sheet==='Budget'){record.actual_amount=categorySpent(record.category);record.remaining_amount=record.budget_amount-record.actual_amount;record.percentage=record.budget_amount?record.actual_amount/record.budget_amount*100:0}
-        if(!id)record[ID_KEY[sheet]]=uid();
-        const ok=await mutate(sheet,id?'updateRecord':'createRecord',record,$('#save-record'));if(ok)closeForm();
-      });
-      $('#settings-form').addEventListener('submit',async e=>{
-        e.preventDefault();const record={...(setting()),setting_id:setting().setting_id||uid()};
-        for(const key of ['partner_one','partner_two','wedding_date','total_budget'])record[key]=e.currentTarget.elements[key].value.trim();
-        record.total_budget=Number(record.total_budget);
-        if(record.total_budget<0)return status('Nominal tidak boleh negatif.',true);
-        await mutate('Settings',data.Settings.length?'updateRecord':'createRecord',record,e.submitter);
-      });
-      $('#endpoint-form').addEventListener('submit',async e=>{
-        e.preventDefault();const value=$('#endpoint-url').value.trim();
-        if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(value))return status('Masukkan URL Web App Apps Script yang valid dan berakhiran /exec.',true);
-        const button=e.submitter;lock(button,true);
-        try{
-          const previous=endpoint;endpoint=value;
-          try{await sync();localStorage.setItem('owp_api_endpoint',value);status('API berhasil terhubung ke Spreadsheet.');void flushQueue()}catch(error){endpoint=previous;throw error}
-        }catch(error){status('Koneksi gagal: '+error.message,true)}
-        finally{lock(button,false);connection()}
-      });
-      $('#demo-button').onclick=()=>{endpoint='';localStorage.removeItem('owp_api_endpoint');data=demo();$('#endpoint-url').value='';render();status('Kembali ke demo sementara.')};
-      document.addEventListener('input',e=>{
-        const el=e.target.closest('[data-dt-search]');if(!el)return;
-        const sheet=el.dataset.dtSearch;dataTableState[sheet].query=el.value;dataTableState[sheet].page=1;refreshDataTable(sheet);
-      });
-      document.addEventListener('click',e=>{
-        const srt=e.target.closest('[data-dt-sort]');if(srt){const st=dataTableState[srt.dataset.dtSheet];if(st.sort===srt.dataset.dtSort)st.direction=st.direction==='asc'?'desc':'asc';else{st.sort=srt.dataset.dtSort;st.direction='asc'}st.page=1;refreshDataTable(srt.dataset.dtSheet);return}
-        const pg=e.target.closest('[data-dt-page]');if(pg){const sh=pg.dataset.dtSheet;dataTableState[sh].page=Number(pg.dataset.dtPage);refreshDataTable(sh);return}
-        const prev=e.target.closest('[data-dt-prev]');if(prev){const sh=prev.dataset.dtPrev;dataTableState[sh].page=Math.max(1,dataTableState[sh].page-1);refreshDataTable(sh);return}
-        const next=e.target.closest('[data-dt-next]');if(next){const sh=next.dataset.dtNext;dataTableState[sh].page+=1;refreshDataTable(sh)}
-      });
-      $('#ses-search').oninput=renderGifts;$('#ses-filter').onchange=renderGifts;
-      $('#ses-view-toggle').onclick=()=>{cardView=!cardView;renderGifts()};
-      $('#report-start').onchange=renderReports;$('#report-end').onchange=renderReports;
-      $('#export-csv').onclick=csvDownload;$('#print-report').onclick=()=>window.print();
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#delete-dialog').classList.contains('hidden'))$('#cancel-delete').click();else if(!$('#record-dialog').classList.contains('hidden'))closeForm();else $('#more-menu').classList.add('hidden')}});
-    });
-  </script>
- 
-</body></html>
+    <!-- 4. Profil Mempelai -->
+    <section id="mempelai" class="py-18 sm:py-22 px-5 py-16">
+      <div class="mx-auto max-w-5xl text-center">
+        <div class="reveal">
+          <p class="section-eyebrow">Pasangan Berbahagia</p>
+          <h2 class="section-title mt-1.5">Mempelai</h2>
+          <div class="ornament-divider mt-3">
+            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_auto_1fr]">
+          <!-- Mempelai Pria -->
+          <div class="elegant-card reveal p-7 sm:p-8">
+            <div class="couple-avatar-ring">
+              <img id="bride-photo" src="riski.png" class="couple-avatar-img" alt="Riski Nur Ramadhani " />
+            </div>
+            <h3 id="bride-name" class="font-serif mt-5 text-2xl sm:text-3xl font-semibold text-[#2F2A24]">
+              Riski Nur Ramadhani 
+            </h3>
+            <p class="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-[#B8A27A]">Putra kedua dari</p>
+            <p id="bride-parents" class="mt-1 text-sm leading-relaxed text-[#5C5248]">
+              Bapak Wagiyo &amp; Ibu Sudarti
+            </p>
+          </div>
+
+          <div class="reveal font-script text-6xl text-[#B8A27A] select-none">&amp;</div>
+
+          <!-- Mempelai Wanita -->
+          <div class="elegant-card reveal p-7 sm:p-8">
+            <div class="couple-avatar-ring">
+              <img id="groom-photo" src="fadia.jpg" class="couple-avatar-img" alt="Fadia Nur Aeni" />
+            </div>
+            <h3 id="groom-name" class="font-serif mt-5 text-2xl sm:text-3xl font-semibold text-[#2F2A24]">
+              Fadia Nur Aeni
+            </h3>
+            <p class="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-[#B8A27A]">Putri pertama dari</p>
+            <p id="groom-parents" class="mt-1 text-sm leading-relaxed text-[#5C5248]">
+              Bapak Wahadi &amp; Ibu Siti Taryumi
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Hitung Mundur (Countdown) -->
+    <section id="countdown" class="countdown-section py-16 sm:py-20 px-5 text-center"
+      data-date="2027-08-14" data-time="08:00:00" data-end-time="14:00:00"
+      data-calendar-title="Pernikahan Riski & Fadia"
+      data-calendar-location="Masjid Agung Al-Ikhlas & Balai Kartini – Gedung Utama, Jakarta Selatan"
+      data-calendar-details="Sesi Pertama (Akad Nikah): 08.00 - 10.00 WIB | Sesi Kedua (Resepsi): 11.00 - 14.00 WIB.">
+      <div class="relative z-10 mx-auto max-w-3xl reveal">
+        <p class="text-xs font-medium uppercase tracking-[0.32em] text-[#C4AF87]">Save The Date</p>
+        <h2 class="font-serif mt-2 text-3xl sm:text-4xl font-semibold">Menghitung Hari Bahagia</h2>
+        <p id="countdown-date-label" class="mt-1.5 font-serif text-lg text-[#FAF7F2]/90">Sabtu, 14 Agustus 2027 • 08.00 WIB</p>
+
+        <div class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-5">
+          <div class="countdown-box py-4 px-1.5 sm:py-5">
+            <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
+            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Hari</span>
+          </div>
+          <div class="countdown-box py-4 px-1.5 sm:py-5">
+            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
+            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Jam</span>
+          </div>
+          <div class="countdown-box py-4 px-1.5 sm:py-5">
+            <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
+            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Menit</span>
+          </div>
+          <div class="countdown-box py-4 px-1.5 sm:py-5">
+            <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
+            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Detik</span>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a id="gcal-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[#FAF7F2] px-6 py-2.5 text-sm font-semibold text-[#5F6B5D] transition hover:bg-[#F6F0E6]">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Google Calendar</span>
+          </a>
+          <button id="download-ics-btn" type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/60 px-6 py-2.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-white/10">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Simpan Kalender (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Rangkaian Acara (Tanpa Foto — Label Teks Sesi Pertama & Sesi Kedua) -->
+    <section id="acara" class="py-18 sm:py-22 px-5 py-16">
+      <div class="mx-auto max-w-4xl text-center">
+        <div class="reveal">
+          <p class="section-eyebrow">Rangkaian Acara</p>
+          <h2 class="section-title mt-1.5">Akad &amp; Resepsi</h2>
+          <div class="ornament-divider mt-3">
+            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+          </div>
+          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[#5C5248]">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2">
+          <!-- Kartu Sesi Pertama: Akad Nikah -->
+          <article class="event-card reveal">
+            <div class="w-full">
+              <span class="event-session-pill">Sesi Pertama</span>
+              <h3 class="font-serif mt-4 text-3xl font-semibold text-[#5F6B5D]">Akad Nikah</h3>
+              <div class="event-hairline"></div>
+              <p class="event-date-label font-serif text-xl font-semibold text-[#2F2A24]">Sabtu, 14 Agustus 2027</p>
+              <div class="mt-3">
+                <span class="event-time-badge">
+                  <svg class="h-4 w-4 text-[#B8A27A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="akad-time">08.00 – 10.00 WIB</span>
+                </span>
+              </div>
+              <p id="akad-venue" class="mt-5 font-semibold text-base text-[#2F2A24]">Masjid Agung Al-Ikhlas</p>
+              <p id="akad-address" class="mt-1 max-w-xs mx-auto text-sm leading-relaxed text-[#5C5248]">
+                Jl. Melati Raya No. 12, Jakarta Selatan
+              </p>
+            </div>
+            <a id="akad-maps-btn" href="https://maps.google.com/?q=Masjid+Agung+Al-Ikhlas+Jakarta+Selatan" target="_blank" rel="noopener noreferrer"
+              class="btn-sage mt-7 px-6 py-2.5 text-sm">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Lihat Lokasi</span>
+            </a>
+          </article>
+
+          <!-- Kartu Sesi Kedua: Resepsi Pernikahan -->
+          <article class="event-card reveal">
+            <div class="w-full">
+              <span class="event-session-pill">Sesi Kedua</span>
+              <h3 class="font-serif mt-4 text-3xl font-semibold text-[#5F6B5D]">Resepsi Pernikahan</h3>
+              <div class="event-hairline"></div>
+              <p class="event-date-label font-serif text-xl font-semibold text-[#2F2A24]">Sabtu, 14 Agustus 2027</p>
+              <div class="mt-3">
+                <span class="event-time-badge">
+                  <svg class="h-4 w-4 text-[#B8A27A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="resepsi-time">11.00 – 14.00 WIB</span>
+                </span>
+              </div>
+              <p id="resepsi-venue" class="mt-5 font-semibold text-base text-[#2F2A24]">Balai Kartini – Gedung Utama</p>
+              <p id="resepsi-address" class="mt-1 max-w-xs mx-auto text-sm leading-relaxed text-[#5C5248]">
+                Jl. Melati Raya No. 12, Jakarta Selatan
+              </p>
+            </div>
+            <a id="resepsi-maps-btn" href="https://maps.google.com/?q=Balai+Kartini+Jakarta+Selatan" target="_blank" rel="noopener noreferrer"
+              class="btn-sage mt-7 px-6 py-2.5 text-sm">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Lihat Lokasi</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Galeri Momen Bahagia -->
+    <section id="galeri" class="bg-[#FBF9F5] py-16 sm:py-20 px-5 border-y border-[#E6DDD0]">
+      <div class="mx-auto max-w-5xl text-center">
+        <div class="reveal">
+          <p class="section-eyebrow">Galeri Foto</p>
+          <h2 class="section-title mt-1.5">Momen Bahagia</h2>
+          <div class="ornament-divider mt-3">
+            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <p class="mx-auto mt-3 max-w-lg text-sm sm:text-base text-[#5C5248]">
+            Ketuk foto untuk memperbesar tampilan kenangan bahagia kami.
+          </p>
+        </div>
+
+        <!--
+          TAMBAH/GANTI FOTO GALERI DI SINI SAJA.
+          Ganti nilai src dengan nama/path foto milik Anda.
+          Contoh: src="foto/lamaran-1.jpg" atau src="Riski.png"
+          Salin satu blok <button> untuk menambah foto baru.
+        -->
+        <div id="gallery-grid" class="mt-9 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+          <button type="button" class="gallery-tile" data-caption="Momen bahagia Riski & Fadia">
+            <img src="1.jpg" alt="Momen bahagia Riski dan Fadia" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Kenangan indah bersama">
+            <img src="2.jpg" alt="Kenangan indah bersama" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Menuju hari bahagia">
+            <img src="3.jpg" alt="Menuju hari bahagia" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Riski & Fadia">
+            <img src="4.jpg" alt="Riski dan Fadia" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Momen penuh cinta">
+            <img src="5.jpg" alt="Momen penuh cinta" loading="lazy" />
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Sampai di hari bahagia">
+            <img src="6.jpg" alt="Hari bahagia" loading="lazy" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Amplop Digital (3 Tab: Transfer, QRIS, Kado) -->
+    <section id="amplop" class="py-16 sm:py-20 px-5">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="reveal">
+          <p class="section-eyebrow">Tanda Kasih</p>
+          <h2 class="section-title mt-1.5">Amplop Digital</h2>
+          <div class="ornament-divider mt-3">
+            <svg class="h-4 w-4 text-[#5F6B5D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+          </div>
+          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5248]">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan tanda kasih, silakan pilih metode di bawah ini.
+          </p>
+        </div>
+
+        <!-- 3 Tombol Tab -->
+        <div class="gift-tabs-wrap reveal mt-8">
+          <button type="button" data-gift-tab="transfer" class="gift-tab-btn active">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            <span>Transfer</span>
+          </button>
+          <button type="button" data-gift-tab="qris" class="gift-tab-btn">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+            </svg>
+            <span>QRIS</span>
+          </button>
+          <button type="button" data-gift-tab="kado" class="gift-tab-btn">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span>Kado</span>
+          </button>
+        </div>
+
+        <!-- Panel Konten Amplop -->
+        <div class="mt-8">
+          <div id="panel-transfer" class="gift-panel active">
+            <div id="bank-cards-container" class="atm-cards-grid">
+              <!-- Ubah/tambah rekening di sini. data-number = angka untuk disalin. -->
+              <div class="bank-account-data" data-bank="Bank BCA" data-code="BCA" data-theme="bca" data-label="WEDDING GIFT • DEBIT" data-number="8765432109" data-display-number="8765 4321 09" data-holder="Riski Nur Ramadhani"></div>
+              <div class="bank-account-data" data-bank="Bank Mandiri" data-code="mandiri" data-theme="mandiri" data-label="WEDDING GIFT • DEBIT" data-number="1370019283745" data-display-number="1370 0192 8374 5" data-holder="Fadia Nur Aeni"></div>
+            </div>
+          </div>
+
+          <div id="panel-qris" class="gift-panel">
+            <div class="elegant-card mx-auto max-w-sm p-7 text-center">
+              <div class="flex items-center justify-between border-b border-[#E6DDD0] pb-3 mb-4">
+                <span class="rounded bg-[#2F2A24] px-2 py-0.5 text-[10px] font-bold tracking-widest text-[#FAF7F2]">QRIS</span>
+                <span class="text-[11px] font-medium text-[#5C5248]">Standar Pembayaran Nasional</span>
+              </div>
+              <h4 id="qris-merchant-name" class="font-serif text-xl font-semibold text-[#2F2A24]">Wedding Riski &amp; Fadia</h4>
+              <p id="qris-nmid" class="text-xs text-[#8A7F74] mt-0.5">NMID: ID1020270214001</p>
+
+              <div class="mx-auto mt-5 flex h-56 w-56 items-center justify-center rounded-2xl border border-[#E6DDD0] bg-[#FAF7F2] p-3">
+                <img id="qris-image" src="foto/qris.png" alt="QRIS Wedding" class="h-full w-full rounded-lg object-contain" />
+              </div>
+
+              <p class="mt-4 text-[11px] leading-relaxed text-[#8A7F74]">
+                *QRIS contoh. Ganti gambar QRIS melalui atribut src pada elemen gambar di HTML.
+              </p>
+
+              <button id="download-qris-btn" type="button" class="btn-sage mt-5 w-full py-2.5 text-sm">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Unduh QRIS (PNG)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="panel-kado" class="gift-panel">
+            <div class="elegant-card mx-auto max-w-md p-7 sm:p-8 text-center">
+              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ECF0EB] text-[#5F6B5D]">
+                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                </svg>
+              </div>
+              <h4 class="font-serif mt-4 text-2xl font-semibold text-[#2F2A24]">Kirim Kado</h4>
+              <p class="mt-1 text-xs uppercase tracking-[0.2em] text-[#B8A27A]">Alamat Penerima</p>
+
+              <div class="mt-5 rounded-2xl border border-[#E6DDD0] bg-[#FAF7F2] p-5 text-sm leading-relaxed">
+                <p id="gift-recipient" class="font-semibold text-base text-[#2F2A24]">Riski Nur Ramadhani </p>
+                <p id="gift-phone" class="mt-1 font-medium text-[#5F6B5D]">0812-3456-7890</p>
+                <p id="gift-address" class="mt-2 text-[#5C5248]">
+                  Jl. Cempaka Indah No. 24, RT 03/RW 05, Kebayoran Baru, Jakarta Selatan 12120
+                </p>
+              </div>
+
+              <button id="copy-address-btn" type="button" class="btn-sage mt-6 w-full py-2.5 text-sm">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Salin Alamat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Kehadiran (RSVP) & Buku Tamu Realtime -->
+    <section id="rsvp" class="bg-[#FBF9F5] py-16 sm:py-20 px-5 border-t border-[#E6DDD0]">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="reveal">
+          <p class="section-eyebrow">Buku Tamu Digital</p>
+          <h2 class="section-title mt-1.5">Kehadiran &amp; Doa</h2>
+          <div class="ornament-divider mt-3">
+            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+          </div>
+          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[#5C5248]">
+            Mohon konfirmasi kehadiran Anda serta berikan doa terbaik untuk kami.
+          </p>
+        </div>
+
+        <!-- Ringkasan Statistik Kehadiran -->
+        <div class="reveal mt-8 grid grid-cols-3 gap-3 sm:gap-5">
+          <div class="elegant-card py-4 px-2">
+            <p id="stat-hadir" class="font-serif text-3xl font-bold text-[#5F6B5D]">0</p>
+            <p class="mt-0.5 text-xs font-medium text-[#5C5248]">Hadir</p>
+          </div>
+          <div class="elegant-card py-4 px-2">
+            <p id="stat-ragu" class="font-serif text-3xl font-bold text-[#B8A27A]">0</p>
+            <p class="mt-0.5 text-xs font-medium text-[#5C5248]">Masih Ragu</p>
+          </div>
+          <div class="elegant-card py-4 px-2">
+            <p id="stat-tidak" class="font-serif text-3xl font-bold text-[#5C5248]">0</p>
+            <p class="mt-0.5 text-xs font-medium text-[#5C5248]">Tidak Hadir</p>
+          </div>
+        </div>
+
+        <!-- Form RSVP -->
+        <form id="rsvp-form" class="elegant-card reveal mt-7 p-6 sm:p-8 text-left">
+          <div>
+            <label for="rsvp-name" class="block text-sm font-medium text-[#2F2A24] mb-1.5">Nama Tamu</label>
+            <input id="rsvp-name" type="text" required placeholder="Masukkan nama lengkap Anda" class="rsvp-input" />
+          </div>
+
+          <div class="mt-5">
+            <span class="block text-sm font-medium text-[#2F2A24] mb-2">Konfirmasi Kehadiran</span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label>
+                <input type="radio" name="attendance" value="Hadir" class="attendance-radio sr-only" checked />
+                <span class="attendance-option" data-tone="hadir">Hadir</span>
+              </label>
+              <label>
+                <input type="radio" name="attendance" value="Masih Ragu" class="attendance-radio sr-only" />
+                <span class="attendance-option" data-tone="ragu">Masih Ragu</span>
+              </label>
+              <label>
+                <input type="radio" name="attendance" value="Tidak Hadir" class="attendance-radio sr-only" />
+                <span class="attendance-option" data-tone="tidak">Tidak Hadir</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="guest-count-wrapper" class="mt-5">
+            <label for="rsvp-guests" class="block text-sm font-medium text-[#2F2A24] mb-1.5">Jumlah Tamu</label>
+            <select id="rsvp-guests" class="rsvp-input">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+            </select>
+          </div>
+
+          <div class="mt-5">
+            <label for="rsvp-message" class="block text-sm font-medium text-[#2F2A24] mb-1.5">Ucapan &amp; Doa</label>
+            <textarea id="rsvp-message" rows="4" required placeholder="Tuliskan doa dan ucapan hangat untuk kedua mempelai..." class="rsvp-input resize-none"></textarea>
+          </div>
+
+          <button id="rsvp-submit-btn" type="submit" class="btn-sage mt-6 w-full py-3.5 text-sm font-semibold">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            <span id="rsvp-submit-text">Kirim Ucapan &amp; RSVP</span>
+          </button>
+
+          <p id="rsvp-sync-status" class="mt-3 text-center text-[11px] text-[#8A7F74]">
+            Menyiapkan buku tamu realtime...
+          </p>
+        </form>
+
+        <!-- Daftar Komentar -->
+        <div class="reveal mt-9 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-serif text-xl font-semibold text-[#2F2A24]">
+              Ucapan Tamu (<span id="total-wishes-count">0</span>)
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-filter="Semua" class="wish-filter-btn active">Semua</button>
+              <button type="button" data-filter="Hadir" class="wish-filter-btn">Hadir</button>
+              <button type="button" data-filter="Masih Ragu" class="wish-filter-btn">Masih Ragu</button>
+              <button type="button" data-filter="Tidak Hadir" class="wish-filter-btn">Tidak Hadir</button>
+            </div>
+          </div>
+          <div id="wishes-list" class="wishes-scroll max-h-[440px] space-y-3 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Penutup & Footer -->
+    <section id="penutup" class="closing-section py-20 sm:py-24 px-5 text-center">
+      <img id="closing-bg-img" src="foto/penutup.jpg" class="closing-bg" alt="Penutup Undangan Riski dan Fadia" />
+      <div class="closing-overlay"></div>
+
+      <div class="relative z-10 mx-auto max-w-2xl reveal">
+        <p class="text-sm sm:text-base leading-relaxed text-[#FAF7F2]/90">
+          Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas perhatian dan doa restunya kami mengucapkan terima kasih yang sebesar-besarnya.
+        </p>
+        <p class="font-serif mt-6 text-xl sm:text-2xl font-semibold text-[#C4AF87]">
+          Wassalamu’alaikum Warahmatullahi Wabarakatuh
+        </p>
+        <p class="mt-9 text-xs uppercase tracking-[0.28em] text-[#FAF7F2]/75">Kami yang berbahagia,</p>
+        <h2 class="font-script mt-2 text-6xl sm:text-7xl text-white">Riski &amp; Fadia</h2>
+      </div>
+    </section>
+
+    <footer class="bg-[#211C18] py-7 px-5 text-center text-[#FAF7F2]/75 border-t border-white/10">
+      <div class="mx-auto flex max-w-3xl flex-col items-center justify-center gap-3 sm:flex-row sm:justify-between">
+        <p class="text-xs tracking-wider">&copy; 2027 Riski &amp; Fadia • The Wedding Invitation</p>
+        <div class="flex items-center gap-2.5">
+          <button id="reopen-cover-btn" type="button"
+            class="rounded-full border border-white/25 px-4 py-1.5 text-xs text-[#FAF7F2] transition hover:border-[#C4AF87] hover:text-[#C4AF87]">
+            Buka Ulang Sampul
+          </button>
+          <button id="scroll-top-btn" type="button"
+            class="rounded-full border border-white/25 px-4 py-1.5 text-xs text-[#FAF7F2] transition hover:border-[#C4AF87] hover:text-[#C4AF87]">
+            Ke Atas ↑
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal Lightbox Galeri -->
+  <div id="lightbox-modal" aria-modal="true" role="dialog">
+    <button id="lightbox-close" type="button" aria-label="Tutup galeri"
+      class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <button id="lightbox-prev" type="button" aria-label="Foto sebelumnya"
+      class="absolute left-3 sm:left-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <div class="max-w-3xl text-center">
+      <img id="lightbox-img" alt="Preview galeri" class="mx-auto max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="mt-4 text-sm text-[#FAF7F2]/90 px-4"></p>
+      <p id="lightbox-counter" class="mt-1 text-xs text-[#FAF7F2]/60"></p>
+    </div>
+    <button id="lightbox-next" type="button" aria-label="Foto berikutnya"
+      class="absolute right-3 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================
+       BAGIAN 3: LOGIKA JAVASCRIPT
+       ===================================================== -->
+  <script type="module" src="Wedding_R%26F.js"></script>
+</body>
+</html>
