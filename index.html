@@ -1,628 +1,535 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding of Riski &amp; Fadia — 14 . 02 . 2027</title>
-  <meta name="description" content="Undangan Digital Pernikahan Riski Nur Ramadhani  & Fadia Nur Aeni — Minggu, 14 Februari 2027" />
+  <title>Undangan Pernikahan — Riski &amp; Fadia | 14 Februari 2027</title>
 
-  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Plus Jakarta Sans & Amiri -->
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+<link rel="stylesheet" href="style.css">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- =====================================================
-       BAGIAN 1: KODE CSS (STYLESHEET)
-       ===================================================== -->
-  <link rel="stylesheet" href="Wedding_R%26F.css" />
 </head>
+<body class="cover-open">
 
-<body class="cover-locked">
-  <!-- =====================================================
-       BAGIAN 2: STRUKTUR HTML
-       ===================================================== -->
+  <!-- =====================================================================
+       BAGIAN 2: HTML (SEMUA KONTEN, TEKS, FOTO, & DATA STATIS)
+       ===================================================================== -->
 
-  <!-- 1. Cover / Sampul Fullscreen -->
-  <section id="cover-screen" aria-label="Sampul Undangan">
-    <img id="cover-bg-img" src="foto/sampul.jpg" class="cover-bg" alt="Sampul Pernikahan Riski dan Fadia" />
-    <div class="cover-overlay"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-    <div class="relative z-10 mx-auto max-w-md px-6 text-center text-[#FAF7F2]">
-      <p class="text-xs font-medium uppercase tracking-[0.35em] text-[#C4AF87]">The Wedding Of</p>
-      <h1 id="cover-couple-names" class="font-script text-6xl sm:text-7xl leading-tight mt-2 text-white drop-shadow">
-        Riski &amp; Fadia
-      </h1>
+  <!-- GANTI: letakkan file lagu MP3 kalian di folder audio/musik.mp3 -->
+  <audio id="bg-music" loop preload="none">
+    <source src="Music.mp3" type="audio/mpeg" />
+  </audio>
 
-      <div class="ornament-divider my-3">
-        <svg class="w-4 h-4 text-[#C4AF87]" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-        </svg>
+  <!-- Dekorasi bintang & hati melayang anti-kosong -->
+  <div class="floating-bg" aria-hidden="true">
+    <span class="bg-deco d1"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffe56b" stroke="#111111" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></span>
+    <span class="bg-deco d2"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ff9ecb" stroke="#111111" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2 0 3.7 1.1 5 2.7C13.3 5.1 15 4 17 4c4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></span>
+    <span class="bg-deco d3"><svg width="24" height="24" viewBox="0 0 24 24" fill="#c5ff4d" stroke="#111111" stroke-width="2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></span>
+    <span class="bg-deco d4"><svg width="22" height="22" viewBox="0 0 24 24" fill="#8ae1ff" stroke="#111111" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></span>
+    <span class="bg-deco d5"><svg width="22" height="22" viewBox="0 0 24 24" fill="#9af5cf" stroke="#111111" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2 0 3.7 1.1 5 2.7C13.3 5.1 15 4 17 4c4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></span>
+    <span class="bg-deco d6"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ff9ecb" stroke="#111111" stroke-width="2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></span>
+    <span class="bg-deco d7"><svg width="24" height="24" viewBox="0 0 24 24" fill="#c5ff4d" stroke="#111111" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2 0 3.7 1.1 5 2.7C13.3 5.1 15 4 17 4c4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg></span>
+    <span class="bg-deco d8"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ffe56b" stroke="#111111" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></span>
+  </div>
+
+  <!-- 1. HALAMAN SAMPUL AWAL -->
+  <div id="cover-screen" role="dialog" aria-label="Sampul Undangan Pernikahan">
+    <div class="cover-card play-anim" id="cover-card">
+      <span class="sticker-tl" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffe56b" stroke="#111111" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+      </span>
+      <span class="sticker-br" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#ff9ecb" stroke="#111111" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2 0 3.7 1.1 5 2.7C13.3 5.1 15 4 17 4c4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>
+      </span>
+
+      <span class="badge c-anim c-stamp">UNDANGAN PERNIKAHAN</span>
+
+      <!-- GANTI: nama panggilan pasangan -->
+      <h1 class="cover-title c-anim c-title">Riski &amp; Fadia</h1>
+
+      <div class="cover-polaroid c-anim c-photo">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <span class="mini-heart" aria-hidden="true">
+          <svg width="80" height="20" viewBox="0 0 24 24" fill="#ff9ecb" stroke="#111111" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9C.5 8 3 4 7 4c2 0 3.7 1.1 5 2.7C13.3 5.1 15 4 17 4c4 0 6.5 4 4.5 8-2.5 4.5-9.5 9-9.5 9z"/></svg>
+        </span>
+        <!-- GANTI: ganti src dengan nama file foto asli, misal prewed-cover.jpg -->
+        <img
+          src="2.jpg"
+          alt="Foto prewedding Riski dan Fadia di sampul"
+        />
       </div>
 
-      <p id="cover-date" class="font-serif text-lg tracking-[0.18em] text-[#FAF7F2]">
-        Sabtu, 14 Agustus 2027
-      </p>
+      <!-- GANTI: tanggal pernikahan -->
+      <p class="cover-date c-anim c-date">Sabtu, 14 Agustus 2027</p>
 
-      <div class="cover-guest-box mx-auto mt-8 max-w-xs rounded-2xl px-6 py-4">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-[#C4AF87]">Kepada Yth.</p>
-        <p class="mt-1 text-xs text-[#FAF7F2]/85">Bapak/Ibu/Saudara/i</p>
-        <p id="guest-name-display" class="mt-1.5 font-serif text-2xl font-semibold text-white">
-          Tamu Undangan
-        </p>
+      <div class="cover-guest c-anim c-guest">
+        <small>KEPADA YTH.</small>
+        <strong id="guest-name">Tamu Undangan</strong>
       </div>
 
-      <button id="open-invitation-btn" type="button" class="btn-sage mt-7 px-8 py-3.5 text-sm tracking-wide shadow-lg">
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-        <span>Buka Undangan</span>
+      <button type="button" id="open-btn" class="btn c-anim c-btn" style="width: 100%;">
+        BUKA UNDANGAN ✦
       </button>
     </div>
-  </section>
+  </div>
 
-  <!-- Tombol Musik Melayang -->
-  <button id="music-toggle-btn" type="button" aria-label="Putar atau jeda musik">
-    <svg id="music-icon-playing" class="h-5 w-5 spin-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-    </svg>
-    <svg id="music-icon-paused" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  </button>
+  <!-- 2. BAR MARQUEE BERJALAN -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SAVE THE DATE ♥ ✦ AKAD &amp; RESEPSI ✦ 14 AGUSTUS 2027 ✦ RISKI &amp; FADIA</span>
+      <span>SAVE THE DATE ♥ ✦ AKAD &amp; RESEPSI ✦ 14 AGUSTUS 2027 ✦ RISKI &amp; FADIA</span>
+      <span>SAVE THE DATE ♥ ✦ AKAD &amp; RESEPSI ✦ 14 AGUSTUS 2027 ✦ RISKI &amp; FADIA</span>
+      <span>SAVE THE DATE ♥ ✦ AKAD &amp; RESEPSI ✦ 14 AGUSTUS 2027 ✦ RISKI &amp; FADIA</span>
+    </div>
+  </div>
 
-  <!-- Toast Notifikasi -->
-  <div id="toast-notification" role="status" aria-live="polite">Berhasil disalin</div>
+  <!-- 3. KONTEN UTAMA -->
+  <main id="main-content">
 
-  <!-- Konten Utama -->
-  <main class="paper-texture">
+    <!-- HERO CARD (REVISI #1: FOTO PREWEDDING MENGGANTIKAN KOTAK SALAM) -->
+    <section id="hero">
+      <div class="card hero-card">
+        <span class="badge lavender hero-anim" data-anim="stamp" data-delay="0">THE WEDDING OF</span>
 
-    <!-- 2. Hero Utama (Ringkas 1 Layar Ponsel + Gulir ke Bawah) -->
-    <section id="hero" class="hero-screen">
-      <div class="w-full max-w-md mx-auto flex flex-col items-center">
-        <!-- Ornamen Botanical Halus -->
-        <svg class="hero-ornament-top" viewBox="0 0 180 44" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M12 32 C50 14, 130 14, 168 32" stroke="#B8A27A" stroke-opacity="0.7" />
-          <path d="M90 21 C80 9, 70 6, 60 10 C68 18, 78 23, 90 21 Z" fill="#5F6B5D" fill-opacity="0.16" />
-          <path d="M90 21 C100 9, 110 6, 120 10 C112 18, 102 23, 90 21 Z" fill="#5F6B5D" fill-opacity="0.16" />
-          <circle cx="90" cy="21" r="2.8" fill="#B8A27A" />
-        </svg>
+        <!-- GANTI: nama pasangan -->
+        <h1 class="hero-title hero-anim" data-anim="pop" data-delay="1">Riski &amp; Fadia</h1>
 
-        <span id="hero-monogram" class="hero-monogram mt-2">N&amp;R</span>
-        <p class="section-eyebrow mt-2.5">Walimatul 'Ursy</p>
-        <h2 id="hero-couple-title" class="hero-couple-title">Riski &amp; Fadia</h2>
-        <p id="hero-date-text" class="hero-date">14 . 02 . 2027</p>
+        <!-- GANTI: tanggal, jam, dan kota -->
+        <p class="hero-date-pill hero-anim" data-anim="slide-left" data-delay="2">Sabtu, 14 Agustus 2027</p>
+
+        <div class="hero-chips">
+          <span class="hero-chip hero-anim" data-anim="slide-left" data-delay="3">08.00 - 15.00 WIB</span>
+          <span class="hero-chip mint hero-anim" data-anim="slide-right" data-delay="3">Tegal</span>
+        </div>
+
+        <!-- Bingkai Foto Prewedding Pengantin di Hero Card -->
+        <div class="hero-prewed-frame hero-anim" data-anim="polaroid" data-delay="4">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <span class="hero-sparkle" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffe56b" stroke="#111111" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          </span>
+          <!-- GANTI: ganti src dengan nama file foto asli, misal prewed-hero.jpg -->
+          <img
+            src="3.jpg"
+            alt="Foto prewedding Riski dan Fadia"
+          />
+          <p class="hero-prewed-caption">♥ Forever Starts Here</p>
+        </div>
+
+        <a href="#countdown-section" class="scroll-hint-btn hero-anim" data-anim="pop" data-delay="5">
+          ↓ Scroll ke bawah
+        </a>
       </div>
-
-      <!-- Foto Arch Utama -->
-      <div class="hero-arch-wrap">
-        <img id="hero-photo" src="Latar.jpg" class="hero-arch-photo" alt="Foto Riski dan Fadia melepas balon" />
-      </div>
-
-      <!-- Indikator Gulir ke Bawah -->
-      <button id="scroll-down-btn" type="button" class="scroll-hint-btn" aria-label="Gulir ke bawah">
-        <span>Gulir ke bawah</span>
-        <svg class="scroll-hint-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
     </section>
 
-    <!-- 3. Doa / Ayat Pembuka -->
-    <section id="doa" class="py-16 sm:py-20 px-5 border-y border-[#E6DDD0] bg-[#FBF9F5]">
-      <div class="mx-auto max-w-3xl text-center reveal">
-        <p class="font-serif text-2xl sm:text-3xl font-semibold text-[#5F6B5D]">
-          Assalamu’alaikum Warahmatullahi Wabarakatuh
-        </p>
-        <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5248]">
-          Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta’ala, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
-        </p>
+    <!-- BARIS HITUNG MUNDUR (COUNTDOWN) -->
+    <section id="countdown-section">
+      <!-- GANTI: atribut data-target sesuai tanggal & jam akad -->
+      <div class="countdown-grid" id="countdown" data-target="2027-08-14T08:00:00+07:00">
+        <div class="cd-box" data-anim="pop" data-delay="0">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-lbl">Hari</span>
+        </div>
+        <div class="cd-box" data-anim="pop" data-delay="1">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-lbl">Jam</span>
+        </div>
+        <div class="cd-box" data-anim="pop" data-delay="2">
+          <span class="cd-num" id="cd-mins">00</span>
+          <span class="cd-lbl">Menit</span>
+        </div>
+        <div class="cd-box" data-anim="pop" data-delay="3">
+          <span class="cd-num" id="cd-secs">00</span>
+          <span class="cd-lbl">Detik</span>
+        </div>
+      </div>
+    </section>
 
-        <div class="elegant-card mt-8 px-6 py-9 sm:px-10 sm:py-11">
-          <div class="ornament-divider mb-5">
-            <span class="section-eyebrow">QS. Ar-Rum : 21</span>
-          </div>
-          <p class="arabic-text">
-            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+    <!-- KARTU KATA PEMBUKA (DIPINDAH TEPAT SESUDAH HITUNG MUNDUR) -->
+    <section id="pembuka">
+      <div class="card" data-anim="flip-up" data-delay="1">
+        <div class="opening-inner">
+          <!-- GANTI: teks salam pembuka -->
+          <h3>Assalamu'alaikum Wr. Wb.</h3>
+          <!-- GANTI: teks ayat atau doa restu -->
+          <p style="margin-bottom: 10px;">
+            “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+            <br />
+            <strong><em>(QS. Ar-Rum: 21)</em></strong>
           </p>
-          <p class="mx-auto mt-6 max-w-2xl font-serif text-base sm:text-lg italic leading-relaxed text-[#5C5248]">
-            “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”
+          <p>
+            Dengan penuh syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan mendoakan hari bahagia kami.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 4. Profil Mempelai -->
-    <section id="mempelai" class="py-18 sm:py-22 px-5 py-16">
-      <div class="mx-auto max-w-5xl text-center">
-        <div class="reveal">
-          <p class="section-eyebrow">Pasangan Berbahagia</p>
-          <h2 class="section-title mt-1.5">Mempelai</h2>
-          <div class="ornament-divider mt-3">
-            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-          </div>
-        </div>
+    <!-- MEMPELAI -->
+    <section id="mempelai">
+      <div class="section-head">
+        <span class="badge pink" data-anim="stamp" data-delay="0">MEMPELAI</span>
+        <h2 data-anim="pop" data-delay="1">Kami yang Berbahagia</h2>
+      </div>
 
-        <div class="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_auto_1fr]">
-          <!-- Mempelai Pria -->
-          <div class="elegant-card reveal p-7 sm:p-8">
-            <div class="couple-avatar-ring">
-              <img id="bride-photo" src="Riski.png" class="couple-avatar-img" alt="Riski Nur Ramadhani " />
-            </div>
-            <h3 id="bride-name" class="font-serif mt-5 text-2xl sm:text-3xl font-semibold text-[#2F2A24]">
-              Riski Nur Ramadhani 
-            </h3>
-            <p class="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-[#B8A27A]">Putra kedua dari</p>
-            <p id="bride-parents" class="mt-1 text-sm leading-relaxed text-[#5C5248]">
-              Bapak Wagiyo &amp; Ibu Sudarti
-            </p>
-          </div>
+      <div class="couple-grid">
+        <article class="profile-card" data-anim="slide-left" data-delay="1">
+          <!-- GANTI: ganti src dengan nama file foto asli, misal riski.jpg -->
+          <img
+            src="Riski.png"
+            alt="Riski Nur Ramadhani"
+          />
+          <!-- GANTI: nama lengkap, orang tua, dan akun Instagram Riski -->
+          <h3>Riski Nur Ramadhani</h3>
+          <p>Putra Bpk.Wagiyo &amp; Ibu.Sudarti</p>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="ig-link">@ramadhan_19</a>
+        </article>
 
-          <div class="reveal font-script text-6xl text-[#B8A27A] select-none">&amp;</div>
-
-          <!-- Mempelai Wanita -->
-          <div class="elegant-card reveal p-7 sm:p-8">
-            <div class="couple-avatar-ring">
-              <img id="groom-photo" src="Fadia.jpg" class="couple-avatar-img" alt="Fadia Nur Aeni" />
-            </div>
-            <h3 id="groom-name" class="font-serif mt-5 text-2xl sm:text-3xl font-semibold text-[#2F2A24]">
-              Fadia Nur Aeni
-            </h3>
-            <p class="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-[#B8A27A]">Putri pertama dari</p>
-            <p id="groom-parents" class="mt-1 text-sm leading-relaxed text-[#5C5248]">
-              Bapak Wahadi &amp; Ibu Siti Taryumi
-            </p>
-          </div>
-        </div>
+        <article class="profile-card" data-anim="slide-right" data-delay="2">
+          <!-- GANTI: ganti src dengan nama file foto asli, misal fadia.jpg -->
+          <img
+            src="Fadia.jpg"
+            alt="Fadia Nur Aeni"
+          />
+          <!-- GANTI: nama lengkap, orang tua, dan akun Instagram Fadia -->
+          <h3>Fadia Nur Aeni</h3>
+          <p>Putri Bpk.Wahadi &amp; Ibu.Siti Taryumi</p>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="ig-link">@fdnraeni_</a>
+        </article>
       </div>
     </section>
 
-    <!-- 5. Hitung Mundur (Countdown) -->
-    <section id="countdown" class="countdown-section py-16 sm:py-20 px-5 text-center"
-      data-date="2027-08-14" data-time="08:00:00" data-end-time="14:00:00"
-      data-calendar-title="Pernikahan Riski & Fadia"
-      data-calendar-location="Masjid Agung Al-Ikhlas & Balai Kartini – Gedung Utama, Jakarta Selatan"
-      data-calendar-details="Sesi Pertama (Akad Nikah): 08.00 - 10.00 WIB | Sesi Kedua (Resepsi): 11.00 - 14.00 WIB.">
-      <div class="relative z-10 mx-auto max-w-3xl reveal">
-        <p class="text-xs font-medium uppercase tracking-[0.32em] text-[#C4AF87]">Save The Date</p>
-        <h2 class="font-serif mt-2 text-3xl sm:text-4xl font-semibold">Menghitung Hari Bahagia</h2>
-        <p id="countdown-date-label" class="mt-1.5 font-serif text-lg text-[#FAF7F2]/90">Sabtu, 14 Agustus 2027 • 08.00 WIB</p>
+    <!-- BERITA / INFO SINGKAT
+    <section id="info">
+      <div class="section-head">
+        <span class="badge yellow" data-anim="stamp" data-delay="0">INFO SINGKAT</span>
+        <h2 data-anim="pop" data-delay="1">Catatan Tamu</h2>
+      </div> -->
 
-        <div class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-5">
-          <div class="countdown-box py-4 px-1.5 sm:py-5">
-            <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
-            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Hari</span>
+       <div class="news-grid">
+        <!-- GANTI: info singkat acara
+        <article class="news-card" data-anim="flip-up" data-delay="1">
+          <span class="badge lime" style="font-size: 0.58rem; padding: 3px 8px;">WAKTU</span>
+          <h3>Tepat Waktu</h3>
+          <p>Hadir 15 menit lebih awal untuk registrasi.</p>
+        </article>
+        <article class="news-card" data-anim="flip-up" data-delay="2">
+          <span class="badge sky" style="font-size: 0.58rem; padding: 3px 8px;">LOKASI</span>
+          <h3>Parkir Luas</h3>
+          <p>Tersedia di area halaman gedung.</p>
+        </article>
+        <article class="news-card" data-anim="flip-up" data-delay="3">
+          <span class="badge pink" style="font-size: 0.58rem; padding: 3px 8px;">OUTFIT</span>
+          <h3>Dress Code</h3>
+          <p>Bebas rapi / warna pastel santai.</p>
+        </article> -->
+      </div> -->
+    </section>
+
+    <!-- JADWAL ACARA -->
+    <section id="acara">
+      <div class="section-head">
+        <span class="badge mint" data-anim="stamp" data-delay="0">JADWAL ACARA</span>
+        <h2 data-anim="pop" data-delay="1">Akad &amp; Resepsi</h2>
+      </div>
+
+      <div class="event-grid">
+        <article class="card event-card" data-anim="slide-left" data-delay="1">
+          <span class="badge lime">Sesi 1</span>
+          <h3>Akad Nikah</h3>
+          <!-- GANTI: tanggal, jam & alamat Akad -->
+          <span class="event-time">08.00 - 10.00 WIB</span>
+          <p style="font-size: 0.82rem; font-weight: 700;">Sabtu, 14 Agustus 2027</p>
+          <p style="font-size: 0.78rem; margin-bottom: 4px;">Rumah Mempelai Putri<br />Jl. Contoh No. 12, Jakarta</p>
+          <!-- GANTI: link Google Maps lokasi asli -->
+          <a href="https://maps.google.com/?q=Jakarta" target="_blank" rel="noopener" class="btn sky sm">Buka Google Maps ↗</a>
+        </article>
+
+        <article class="card event-card" data-anim="slide-right" data-delay="2">
+          <span class="badge pink">Sesi 2</span>
+          <h3>Resepsi</h3>
+          <!-- GANTI: tanggal, jam & alamat Resepsi -->
+          <span class="event-time">11.00 - 15.00 WIB</span>
+          <p style="font-size: 0.82rem; font-weight: 700;">Sabtu, 14 Agustus 2027</p>
+          <p style="font-size: 0.78rem; margin-bottom: 4px;">Rumah Mempelai Pria<br />Jl. Contoh No. 12, Jakarta</p>
+          <!-- GANTI: link Google Maps lokasi asli -->
+          <a href="https://maps.google.com/?q=Jakarta" target="_blank" rel="noopener" class="btn yellow sm">Buka Google Maps ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CERITA SINGKAT (LOVE STORY) -->
+    <section id="cerita">
+      <div class="section-head">
+        <span class="badge lavender" data-anim="stamp" data-delay="0">LOVE STORY</span>
+        <h2 data-anim="pop" data-delay="1">Cerita Singkat</h2>
+      </div>
+
+      <div class="story-list">
+        <!-- GANTI: tahun & cerita singkat kalian -->
+        <article class="story-item" data-anim="pop" data-delay="1">
+          <span class="story-year">2022</span>
+          <h3>Pertemuan</h3>
+          <p>Berawal dari perkenalan sederhana yang penuh cerita &amp; tawa.</p>
+        </article>
+        <article class="story-item" data-anim="pop" data-delay="2">
+          <span class="story-year">2026</span>
+          <h3>Lamaran</h3>
+          <p>Dua keluarga bertemu dan menyepakati langkah ke jenjang serius.</p>
+        </article>
+        <article class="story-item" data-anim="pop" data-delay="3">
+          <span class="story-year">2027</span>
+          <h3>Menuju Halal</h3>
+          <p>InsyaAllah resmi menikah pada 14 Agustus 2027.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERI POLAROID (4 FOTO + LIGHTBOX) -->
+    <section id="galeri">
+      <div class="section-head">
+        <span class="badge sky" data-anim="stamp" data-delay="0">GALERI</span>
+        <h2 data-anim="pop" data-delay="1">Momen Kami</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gal-item" style="--tilt: -2deg;" data-anim="polaroid" data-delay="1">
+          <!-- GANTI: ganti src dengan nama file foto asli, misal galeri-1.jpg -->
+          <img
+            src="1.jpg"
+            alt="Momen Prewed 01"
+          />
+          <figcaption>Prewed 01</figcaption>
+        </figure>
+
+        <figure class="gal-item" style="--tilt: 2deg;" data-anim="polaroid" data-delay="2">
+          <!-- GANTI: ganti src dengan nama file foto asli, misal galeri-2.jpg -->
+          <img
+            src="2.jpg"
+            alt="Momen Cincin 02"
+          />
+          <figcaption>Cincin 02</figcaption>
+        </figure>
+
+        <figure class="gal-item" style="--tilt: -1.6deg;" data-anim="polaroid" data-delay="3">
+          <!-- GANTI: ganti src dengan nama file foto asli, misal galeri-3.jpg -->
+          <img
+            src="6.jpg"
+            alt="Momen Bunga 03"
+          />
+          <figcaption>Bunga 03</figcaption>
+        </figure>
+
+        <figure class="gal-item" style="--tilt: 1.8deg;" data-anim="polaroid" data-delay="4">
+          <!-- GANTI: ganti src dengan nama file foto asli, misal galeri-4.jpg -->
+          <img
+            src="5.jpg"
+            alt="Momen Bahagia 04"
+          />
+          <figcaption>Bahagia 04</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- AMPLOP DIGITAL (3 TAB) -->
+    <section id="hadiah">
+      <div class="section-head">
+        <span class="badge yellow" data-anim="stamp" data-delay="0">AMPLOP DIGITAL</span>
+        <h2 data-anim="pop" data-delay="1">Kirim Hadiah</h2>
+      </div>
+
+      <div class="tab-row" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="transfer">Transfer</button>
+        <button type="button" class="tab-btn" data-tab="qris">QRIS</button>
+        <button type="button" class="tab-btn" data-tab="kado">Kado</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-transfer" data-anim="flip-up" data-delay="1">
+        <!-- GANTI: nomor rekening & nama pemilik -->
+        <div class="atm-card">
+          <div class="atm-top">
+            <svg width="34" height="24" viewBox="0 0 42 28"><rect x="1.5" y="1.5" width="39" height="25" rx="5" fill="#ffe56b" stroke="#111111" stroke-width="2.5"/><line x1="14" y1="2" x2="14" y2="26" stroke="#111111" stroke-width="2"/><line x1="28" y1="2" x2="28" y2="26" stroke="#111111" stroke-width="2"/><line x1="2" y1="14" x2="40" y2="14" stroke="#111111" stroke-width="2"/></svg>
+            <span class="atm-bank">BCA</span>
           </div>
-          <div class="countdown-box py-4 px-1.5 sm:py-5">
-            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
-            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Jam</span>
-          </div>
-          <div class="countdown-box py-4 px-1.5 sm:py-5">
-            <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
-            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Menit</span>
-          </div>
-          <div class="countdown-box py-4 px-1.5 sm:py-5">
-            <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-semibold tabular-nums">00</span>
-            <span class="mt-1 block text-[11px] uppercase tracking-[0.16em] text-[#C4AF87]">Detik</span>
-          </div>
+          <p class="atm-num">1234 5678 9012</p>
+          <p class="atm-owner">a.n. Riski Nur Ramadhani</p>
+          <button type="button" class="btn white sm" data-copy="123456789012">Salin No. Rek</button>
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a id="gcal-btn" href="#" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full bg-[#FAF7F2] px-6 py-2.5 text-sm font-semibold text-[#5F6B5D] transition hover:bg-[#F6F0E6]">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>Google Calendar</span>
-          </a>
-          <button id="download-ics-btn" type="button"
-            class="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/60 px-6 py-2.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-white/10">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span>Simpan Kalender (.ics)</span>
+        <div class="atm-card mandiri">
+          <div class="atm-top">
+            <svg width="34" height="24" viewBox="0 0 42 28"><rect x="1.5" y="1.5" width="39" height="25" rx="5" fill="#c5ff4d" stroke="#111111" stroke-width="2.5"/><line x1="14" y1="2" x2="14" y2="26" stroke="#111111" stroke-width="2"/><line x1="28" y1="2" x2="28" y2="26" stroke="#111111" stroke-width="2"/><line x1="2" y1="14" x2="40" y2="14" stroke="#111111" stroke-width="2"/></svg>
+            <span class="atm-bank">Mandiri</span>
+          </div>
+          <p class="atm-num">0987 6543 2109 8</p>
+          <p class="atm-owner">a.n. Fadia Nur Aeni</p>
+          <button type="button" class="btn white sm" data-copy="0987654321098">Salin No. Rek</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-qris">
+        <div class="card qris-box" style="text-align: center;">
+          <span class="badge lime">QRIS</span>
+          <!-- GANTI: ganti src dengan nama file gambar QRIS asli, misal qris.png -->
+          <img
+            id="qris-img"
+            src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23fff'/%3E%3Crect x='14' y='14' width='46' height='46' fill='%23111111'/%3E%3Crect x='22' y='22' width='30' height='30' fill='%23fff'/%3E%3Crect x='29' y='29' width='16' height='16' fill='%23111111'/%3E%3Crect x='120' y='14' width='46' height='46' fill='%23111111'/%3E%3Crect x='128' y='22' width='30' height='30' fill='%23fff'/%3E%3Crect x='135' y='29' width='16' height='16' fill='%23111111'/%3E%3Crect x='14' y='120' width='46' height='46' fill='%23111111'/%3E%3Crect x='22' y='128' width='30' height='30' fill='%23fff'/%3E%3Crect x='29' y='135' width='16' height='16' fill='%23111111'/%3E%3Crect x='74' y='22' width='14' height='14' fill='%23111111'/%3E%3Crect x='94' y='40' width='14' height='14' fill='%23111111'/%3E%3Crect x='74' y='74' width='32' height='32' fill='%23ff9ecb' stroke='%23111111' stroke-width='4'/%3E%3Crect x='122' y='76' width='14' height='28' fill='%23111111'/%3E%3Crect x='146' y='90' width='14' height='14' fill='%23111111'/%3E%3Crect x='74' y='122' width='28' height='14' fill='%23111111'/%3E%3Crect x='116' y='122' width='18' height='18' fill='%23111111'/%3E%3Crect x='142' y='142' width='22' height='22' fill='%23111111'/%3E%3C/svg%3E"
+            alt="QRIS Riski dan Fadia"
+          />
+          <p style="font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; margin-bottom: 10px;">
+            Dana / GoPay / ShopeePay / Bank
+          </p>
+          <a id="qris-dl" download="QRIS-Riski-Fadia.svg" class="btn sky sm">Download QRIS</a>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-kado">
+        <div class="card" style="text-align: center;">
+          <span class="badge pink" style="margin-bottom: 8px;">ALAMAT KADO</span>
+          <!-- GANTI: alamat kirim kado -->
+          <p style="font-weight: 800; font-size: 0.9rem;">Riski &amp; Fadia</p>
+          <p style="font-family: var(--font-mono); font-size: 0.78rem; margin: 2px 0 6px;">0812-3456-7890</p>
+          <p style="font-size: 0.82rem; margin-bottom: 12px;">Jl. Contoh No. 12, Jakarta 10110</p>
+          <button type="button" class="btn sm" data-copy="Riski & Fadia (0812-3456-7890), Jl. Contoh No. 12, Jakarta 10110">
+            Salin Alamat
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 6. Rangkaian Acara (Tanpa Foto — Label Teks Sesi Pertama & Sesi Kedua) -->
-    <section id="acara" class="py-18 sm:py-22 px-5 py-16">
-      <div class="mx-auto max-w-4xl text-center">
-        <div class="reveal">
-          <p class="section-eyebrow">Rangkaian Acara</p>
-          <h2 class="section-title mt-1.5">Akad &amp; Resepsi</h2>
-          <div class="ornament-divider mt-3">
-            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-            </svg>
-          </div>
-          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[#5C5248]">
-            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
-          </p>
+    <!-- RSVP & UCAPAN (REVISI #2: CARD KOMENTAR SCROLLABLE MAKS 3-4 KARTU) -->
+    <section id="rsvp">
+      <div class="section-head">
+        <span class="badge lime" data-anim="stamp" data-delay="0">RSVP &amp; UCAPAN</span>
+        <h2 data-anim="pop" data-delay="1">Konfirmasi &amp; Doa</h2>
+      </div>
+
+      <form id="rsvp-form" class="card" data-anim="flip-up" data-delay="1">
+        <div class="field">
+          <label for="rsvp-name">Nama</label>
+          <input id="rsvp-name" type="text" placeholder="Tulis nama Anda" required />
         </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2">
-          <!-- Kartu Sesi Pertama: Akad Nikah -->
-          <article class="event-card reveal">
-            <div class="w-full">
-              <span class="event-session-pill">Sesi Pertama</span>
-              <h3 class="font-serif mt-4 text-3xl font-semibold text-[#5F6B5D]">Akad Nikah</h3>
-              <div class="event-hairline"></div>
-              <p class="event-date-label font-serif text-xl font-semibold text-[#2F2A24]">Sabtu, 14 Agustus 2027</p>
-              <div class="mt-3">
-                <span class="event-time-badge">
-                  <svg class="h-4 w-4 text-[#B8A27A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span id="akad-time">08.00 – 10.00 WIB</span>
-                </span>
-              </div>
-              <p id="akad-venue" class="mt-5 font-semibold text-base text-[#2F2A24]">Masjid Agung Al-Ikhlas</p>
-              <p id="akad-address" class="mt-1 max-w-xs mx-auto text-sm leading-relaxed text-[#5C5248]">
-                Jl. Melati Raya No. 12, Jakarta Selatan
-              </p>
+        <div class="field">
+          <label>Kehadiran</label>
+          <div class="radio-row">
+            <label class="radio-opt">
+              <input type="radio" name="status" value="Hadir" checked />
+              <span>Hadir</span>
+            </label>
+            <label class="radio-opt maybe">
+              <input type="radio" name="status" value="Ragu-ragu" />
+              <span>Ragu-ragu</span>
+            </label>
+            <label class="radio-opt no">
+              <input type="radio" name="status" value="Tidak Hadir" />
+              <span>Tidak Hadir</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rsvp-msg">Ucapan Singkat</label>
+          <textarea id="rsvp-msg" rows="2" placeholder="Tulis ucapan & doa" required></textarea>
+        </div>
+
+        <button type="submit" class="btn pink" style="width: 100%;">KIRIM ♥</button>
+      </form>
+
+      <!-- Card Pembungkus Scrollable untuk Komentar -->
+      <div class="comments-wrapper-card" data-anim="zoom-pop" data-delay="2">
+        <div class="comments-header">
+          <div class="comments-title-wrap">
+            <span class="comments-title">UCAPAN &amp; DOA</span>
+            <span class="comments-count" id="comments-count">5 Ucapan</span>
+          </div>
+          <span class="comments-scroll-hint">↕ Scroll</span>
+        </div>
+
+        <!-- 5 contoh komentar statis langsung di HTML -->
+        <div class="comments-scroll-area" id="comments-list">
+          <article class="comment-item">
+            <div class="comment-head">
+              <span class="comment-name">Dina Rahma</span>
+              <span class="comment-badge">HADIR</span>
             </div>
-            <a id="akad-maps-btn" href="https://maps.google.com/?q=Masjid+Agung+Al-Ikhlas+Jakarta+Selatan" target="_blank" rel="noopener noreferrer"
-              class="btn-sage mt-7 px-6 py-2.5 text-sm">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span>Lihat Lokasi</span>
-            </a>
+            <p class="comment-msg">Selamat menempuh hidup baru Riski &amp; Fadia! Semoga sakinah mawaddah warahmah.</p>
           </article>
 
-          <!-- Kartu Sesi Kedua: Resepsi Pernikahan -->
-          <article class="event-card reveal">
-            <div class="w-full">
-              <span class="event-session-pill">Sesi Kedua</span>
-              <h3 class="font-serif mt-4 text-3xl font-semibold text-[#5F6B5D]">Resepsi Pernikahan</h3>
-              <div class="event-hairline"></div>
-              <p class="event-date-label font-serif text-xl font-semibold text-[#2F2A24]">Sabtu, 14 Agustus 2027</p>
-              <div class="mt-3">
-                <span class="event-time-badge">
-                  <svg class="h-4 w-4 text-[#B8A27A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span id="resepsi-time">11.00 – 14.00 WIB</span>
-                </span>
-              </div>
-              <p id="resepsi-venue" class="mt-5 font-semibold text-base text-[#2F2A24]">Balai Kartini – Gedung Utama</p>
-              <p id="resepsi-address" class="mt-1 max-w-xs mx-auto text-sm leading-relaxed text-[#5C5248]">
-                Jl. Melati Raya No. 12, Jakarta Selatan
-              </p>
+          <article class="comment-item">
+            <div class="comment-head">
+              <span class="comment-name">Bima Saputra</span>
+              <span class="comment-badge maybe">RAGU-RAGU</span>
             </div>
-            <a id="resepsi-maps-btn" href="https://maps.google.com/?q=Balai+Kartini+Jakarta+Selatan" target="_blank" rel="noopener noreferrer"
-              class="btn-sage mt-7 px-6 py-2.5 text-sm">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span>Lihat Lokasi</span>
-            </a>
+            <p class="comment-msg">Barakallah, semoga lancar sampai hari H dan selalu bahagia berdua.</p>
+          </article>
+
+          <article class="comment-item">
+            <div class="comment-head">
+              <span class="comment-name">Nadia Putri</span>
+              <span class="comment-badge">HADIR</span>
+            </div>
+            <p class="comment-msg">Can't wait to celebrate your big day! Langgeng terus sampai kakek nenek ♥</p>
+          </article>
+
+          <article class="comment-item">
+            <div class="comment-head">
+              <span class="comment-name">Rina Marlina</span>
+              <span class="comment-badge">HADIR</span>
+            </div>
+            <p class="comment-msg">Selamat ya Riski &amp; Fadia! Semoga rumah tangganya selalu dipenuhi berkah &amp; kebahagiaan.</p>
+          </article>
+
+          <article class="comment-item">
+            <div class="comment-head">
+              <span class="comment-name">Arif Hidayat</span>
+              <span class="comment-badge no">TIDAK HADIR</span>
+            </div>
+            <p class="comment-msg">Maaf belum bisa hadir langsung, doa terbaik untuk pernikahan kalian berdua ✦</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. Galeri Momen Bahagia -->
-    <section id="galeri" class="bg-[#FBF9F5] py-16 sm:py-20 px-5 border-y border-[#E6DDD0]">
-      <div class="mx-auto max-w-5xl text-center">
-        <div class="reveal">
-          <p class="section-eyebrow">Galeri Foto</p>
-          <h2 class="section-title mt-1.5">Momen Bahagia</h2>
-          <div class="ornament-divider mt-3">
-            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-          </div>
-          <p class="mx-auto mt-3 max-w-lg text-sm sm:text-base text-[#5C5248]">
-            Ketuk foto untuk memperbesar tampilan kenangan bahagia kami.
-          </p>
-        </div>
-
-        <!--
-          TAMBAH/GANTI FOTO GALERI DI SINI SAJA.
-          Ganti nilai src dengan nama/path foto milik Anda.
-          Contoh: src="foto/lamaran-1.jpg" atau src="Riski.png"
-          Salin satu blok <button> untuk menambah foto baru.
-        -->
-        <div id="gallery-grid" class="mt-9 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
-          <button type="button" class="gallery-tile" data-caption="Momen bahagia Riski & Fadia">
-            <img src="1.jpg" alt="Momen bahagia Riski dan Fadia" loading="lazy" />
-          </button>
-          <button type="button" class="gallery-tile" data-caption="Kenangan indah bersama">
-            <img src="2.jpg" alt="Kenangan indah bersama" loading="lazy" />
-          </button>
-          <button type="button" class="gallery-tile" data-caption="Menuju hari bahagia">
-            <img src="3.jpg" alt="Menuju hari bahagia" loading="lazy" />
-          </button>
-          <button type="button" class="gallery-tile" data-caption="Riski & Fadia">
-            <img src="4.jpg" alt="Riski dan Fadia" loading="lazy" />
-          </button>
-          <button type="button" class="gallery-tile" data-caption="Momen penuh cinta">
-            <img src="5.jpg" alt="Momen penuh cinta" loading="lazy" />
-          </button>
-          <button type="button" class="gallery-tile" data-caption="Sampai di hari bahagia">
-            <img src="6.jpg" alt="Hari bahagia" loading="lazy" />
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Amplop Digital (3 Tab: Transfer, QRIS, Kado) -->
-    <section id="amplop" class="py-16 sm:py-20 px-5">
-      <div class="mx-auto max-w-3xl text-center">
-        <div class="reveal">
-          <p class="section-eyebrow">Tanda Kasih</p>
-          <h2 class="section-title mt-1.5">Amplop Digital</h2>
-          <div class="ornament-divider mt-3">
-            <svg class="h-4 w-4 text-[#5F6B5D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-            </svg>
-          </div>
-          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-[#5C5248]">
-            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan tanda kasih, silakan pilih metode di bawah ini.
-          </p>
-        </div>
-
-        <!-- 3 Tombol Tab -->
-        <div class="gift-tabs-wrap reveal mt-8">
-          <button type="button" data-gift-tab="transfer" class="gift-tab-btn active">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-            </svg>
-            <span>Transfer</span>
-          </button>
-          <button type="button" data-gift-tab="qris" class="gift-tab-btn">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-            </svg>
-            <span>QRIS</span>
-          </button>
-          <button type="button" data-gift-tab="kado" class="gift-tab-btn">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-            <span>Kado</span>
-          </button>
-        </div>
-
-        <!-- Panel Konten Amplop -->
-        <div class="mt-8">
-          <div id="panel-transfer" class="gift-panel active">
-            <div id="bank-cards-container" class="atm-cards-grid">
-              <!-- Ubah/tambah rekening di sini. data-number = angka untuk disalin. -->
-              <div class="bank-account-data" data-bank="Bank BCA" data-code="BCA" data-theme="bca" data-label="WEDDING GIFT • DEBIT" data-number="8765432109" data-display-number="8765 4321 09" data-holder="Riski Nur Ramadhani"></div>
-              <div class="bank-account-data" data-bank="Bank Mandiri" data-code="mandiri" data-theme="mandiri" data-label="WEDDING GIFT • DEBIT" data-number="1370019283745" data-display-number="1370 0192 8374 5" data-holder="Fadia Nur Aeni"></div>
-            </div>
-          </div>
-
-          <div id="panel-qris" class="gift-panel">
-            <div class="elegant-card mx-auto max-w-sm p-7 text-center">
-              <div class="flex items-center justify-between border-b border-[#E6DDD0] pb-3 mb-4">
-                <span class="rounded bg-[#2F2A24] px-2 py-0.5 text-[10px] font-bold tracking-widest text-[#FAF7F2]">QRIS</span>
-                <span class="text-[11px] font-medium text-[#5C5248]">Standar Pembayaran Nasional</span>
-              </div>
-              <h4 id="qris-merchant-name" class="font-serif text-xl font-semibold text-[#2F2A24]">Wedding Riski &amp; Fadia</h4>
-              <p id="qris-nmid" class="text-xs text-[#8A7F74] mt-0.5">NMID: ID1020270214001</p>
-
-              <div class="mx-auto mt-5 flex h-56 w-56 items-center justify-center rounded-2xl border border-[#E6DDD0] bg-[#FAF7F2] p-3">
-                <img id="qris-image" src="foto/qris.png" alt="QRIS Wedding" class="h-full w-full rounded-lg object-contain" />
-              </div>
-
-              <p class="mt-4 text-[11px] leading-relaxed text-[#8A7F74]">
-                *QRIS contoh. Ganti gambar QRIS melalui atribut src pada elemen gambar di HTML.
-              </p>
-
-              <button id="download-qris-btn" type="button" class="btn-sage mt-5 w-full py-2.5 text-sm">
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Unduh QRIS (PNG)</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="panel-kado" class="gift-panel">
-            <div class="elegant-card mx-auto max-w-md p-7 sm:p-8 text-center">
-              <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ECF0EB] text-[#5F6B5D]">
-                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-                </svg>
-              </div>
-              <h4 class="font-serif mt-4 text-2xl font-semibold text-[#2F2A24]">Kirim Kado</h4>
-              <p class="mt-1 text-xs uppercase tracking-[0.2em] text-[#B8A27A]">Alamat Penerima</p>
-
-              <div class="mt-5 rounded-2xl border border-[#E6DDD0] bg-[#FAF7F2] p-5 text-sm leading-relaxed">
-                <p id="gift-recipient" class="font-semibold text-base text-[#2F2A24]">Riski Nur Ramadhani </p>
-                <p id="gift-phone" class="mt-1 font-medium text-[#5F6B5D]">0812-3456-7890</p>
-                <p id="gift-address" class="mt-2 text-[#5C5248]">
-                  Jl. Cempaka Indah No. 24, RT 03/RW 05, Kebayoran Baru, Jakarta Selatan 12120
-                </p>
-              </div>
-
-              <button id="copy-address-btn" type="button" class="btn-sage mt-6 w-full py-2.5 text-sm">
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span>Salin Alamat</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Kehadiran (RSVP) & Buku Tamu Realtime -->
-    <section id="rsvp" class="bg-[#FBF9F5] py-16 sm:py-20 px-5 border-t border-[#E6DDD0]">
-      <div class="mx-auto max-w-3xl text-center">
-        <div class="reveal">
-          <p class="section-eyebrow">Buku Tamu Digital</p>
-          <h2 class="section-title mt-1.5">Kehadiran &amp; Doa</h2>
-          <div class="ornament-divider mt-3">
-            <svg class="h-4 w-4 text-[#5F6B5D]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-            </svg>
-          </div>
-          <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base text-[#5C5248]">
-            Mohon konfirmasi kehadiran Anda serta berikan doa terbaik untuk kami.
-          </p>
-        </div>
-
-        <!-- Ringkasan Statistik Kehadiran -->
-        <div class="reveal mt-8 grid grid-cols-3 gap-3 sm:gap-5">
-          <div class="elegant-card py-4 px-2">
-            <p id="stat-hadir" class="font-serif text-3xl font-bold text-[#5F6B5D]">0</p>
-            <p class="mt-0.5 text-xs font-medium text-[#5C5248]">Hadir</p>
-          </div>
-          <div class="elegant-card py-4 px-2">
-            <p id="stat-ragu" class="font-serif text-3xl font-bold text-[#B8A27A]">0</p>
-            <p class="mt-0.5 text-xs font-medium text-[#5C5248]">Masih Ragu</p>
-          </div>
-          <div class="elegant-card py-4 px-2">
-            <p id="stat-tidak" class="font-serif text-3xl font-bold text-[#5C5248]">0</p>
-            <p class="mt-0.5 text-xs font-medium text-[#5C5248]">Tidak Hadir</p>
-          </div>
-        </div>
-
-        <!-- Form RSVP -->
-        <form id="rsvp-form" class="elegant-card reveal mt-7 p-6 sm:p-8 text-left">
-          <div>
-            <label for="rsvp-name" class="block text-sm font-medium text-[#2F2A24] mb-1.5">Nama Tamu</label>
-            <input id="rsvp-name" type="text" required placeholder="Masukkan nama lengkap Anda" class="rsvp-input" />
-          </div>
-
-          <div class="mt-5">
-            <span class="block text-sm font-medium text-[#2F2A24] mb-2">Konfirmasi Kehadiran</span>
-            <div class="grid grid-cols-3 gap-2.5">
-              <label>
-                <input type="radio" name="attendance" value="Hadir" class="attendance-radio sr-only" checked />
-                <span class="attendance-option" data-tone="hadir">Hadir</span>
-              </label>
-              <label>
-                <input type="radio" name="attendance" value="Masih Ragu" class="attendance-radio sr-only" />
-                <span class="attendance-option" data-tone="ragu">Masih Ragu</span>
-              </label>
-              <label>
-                <input type="radio" name="attendance" value="Tidak Hadir" class="attendance-radio sr-only" />
-                <span class="attendance-option" data-tone="tidak">Tidak Hadir</span>
-              </label>
-            </div>
-          </div>
-
-          <div id="guest-count-wrapper" class="mt-5">
-            <label for="rsvp-guests" class="block text-sm font-medium text-[#2F2A24] mb-1.5">Jumlah Tamu</label>
-            <select id="rsvp-guests" class="rsvp-input">
-              <option value="1">1 Orang</option>
-              <option value="2">2 Orang</option>
-            </select>
-          </div>
-
-          <div class="mt-5">
-            <label for="rsvp-message" class="block text-sm font-medium text-[#2F2A24] mb-1.5">Ucapan &amp; Doa</label>
-            <textarea id="rsvp-message" rows="4" required placeholder="Tuliskan doa dan ucapan hangat untuk kedua mempelai..." class="rsvp-input resize-none"></textarea>
-          </div>
-
-          <button id="rsvp-submit-btn" type="submit" class="btn-sage mt-6 w-full py-3.5 text-sm font-semibold">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-            </svg>
-            <span id="rsvp-submit-text">Kirim Ucapan &amp; RSVP</span>
-          </button>
-
-          <p id="rsvp-sync-status" class="mt-3 text-center text-[11px] text-[#8A7F74]">
-            Menyiapkan buku tamu realtime...
-          </p>
-        </form>
-
-        <!-- Daftar Komentar -->
-        <div class="reveal mt-9 text-left">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="font-serif text-xl font-semibold text-[#2F2A24]">
-              Ucapan Tamu (<span id="total-wishes-count">0</span>)
-            </h3>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-filter="Semua" class="wish-filter-btn active">Semua</button>
-              <button type="button" data-filter="Hadir" class="wish-filter-btn">Hadir</button>
-              <button type="button" data-filter="Masih Ragu" class="wish-filter-btn">Masih Ragu</button>
-              <button type="button" data-filter="Tidak Hadir" class="wish-filter-btn">Tidak Hadir</button>
-            </div>
-          </div>
-          <div id="wishes-list" class="wishes-scroll max-h-[440px] space-y-3 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Penutup & Footer -->
-    <section id="penutup" class="closing-section py-20 sm:py-24 px-5 text-center">
-      <img id="closing-bg-img" src="foto/penutup.jpg" class="closing-bg" alt="Penutup Undangan Riski dan Fadia" />
-      <div class="closing-overlay"></div>
-
-      <div class="relative z-10 mx-auto max-w-2xl reveal">
-        <p class="text-sm sm:text-base leading-relaxed text-[#FAF7F2]/90">
-          Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas perhatian dan doa restunya kami mengucapkan terima kasih yang sebesar-besarnya.
+    <!-- FOOTER PENUTUP -->
+    <footer id="penutup">
+      <div class="card footer-card" data-anim="zoom-pop" data-delay="1">
+        <span class="badge white">TERIMA KASIH ✦</span>
+        <p style="font-size: 0.86rem; margin-top: 8px;">
+          Merupakan suatu kehormatan bagi kami atas kehadiran &amp; doa restu kalian.
         </p>
-        <p class="font-serif mt-6 text-xl sm:text-2xl font-semibold text-[#C4AF87]">
-          Wassalamu’alaikum Warahmatullahi Wabarakatuh
+        <p class="footer-names">Riski &amp; Fadia</p>
+        <p style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; margin-bottom: 14px;">
+          14 • 02 • 2027 ♥
         </p>
-        <p class="mt-9 text-xs uppercase tracking-[0.28em] text-[#FAF7F2]/75">Kami yang berbahagia,</p>
-        <h2 class="font-script mt-2 text-6xl sm:text-7xl text-white">Riski &amp; Fadia</h2>
-      </div>
-    </section>
-
-    <footer class="bg-[#211C18] py-7 px-5 text-center text-[#FAF7F2]/75 border-t border-white/10">
-      <div class="mx-auto flex max-w-3xl flex-col items-center justify-center gap-3 sm:flex-row sm:justify-between">
-        <p class="text-xs tracking-wider">&copy; 2027 Riski &amp; Fadia • The Wedding Invitation</p>
-        <div class="flex items-center gap-2.5">
-          <button id="reopen-cover-btn" type="button"
-            class="rounded-full border border-white/25 px-4 py-1.5 text-xs text-[#FAF7F2] transition hover:border-[#C4AF87] hover:text-[#C4AF87]">
-            Buka Ulang Sampul
-          </button>
-          <button id="scroll-top-btn" type="button"
-            class="rounded-full border border-white/25 px-4 py-1.5 text-xs text-[#FAF7F2] transition hover:border-[#C4AF87] hover:text-[#C4AF87]">
-            Ke Atas ↑
-          </button>
-        </div>
+        <button type="button" id="back-to-cover-btn" class="btn sky sm">
+          ↺ Kembali ke Sampul Awal
+        </button>
       </div>
     </footer>
   </main>
 
-  <!-- Modal Lightbox Galeri -->
-  <div id="lightbox-modal" aria-modal="true" role="dialog">
-    <button id="lightbox-close" type="button" aria-label="Tutup galeri"
-      class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30">
-      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-    <button id="lightbox-prev" type="button" aria-label="Foto sebelumnya"
-      class="absolute left-3 sm:left-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-    <div class="max-w-3xl text-center">
-      <img id="lightbox-img" alt="Preview galeri" class="mx-auto max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain" />
-      <p id="lightbox-caption" class="mt-4 text-sm text-[#FAF7F2]/90 px-4"></p>
-      <p id="lightbox-counter" class="mt-1 text-xs text-[#FAF7F2]/60"></p>
+  <!-- Lightbox Galeri -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-cap" style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;"></p>
     </div>
-    <button id="lightbox-next" type="button" aria-label="Foto berikutnya"
-      class="absolute right-3 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30">
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
   </div>
 
-  <!-- =====================================================
-       BAGIAN 3: LOGIKA JAVASCRIPT
-       ===================================================== -->
-  <script type="module" src="Wedding_R%26F.js"></script>
+  <!-- Tombol Musik Piringan Hitam -->
+  <button type="button" id="vinyl-btn" class="vinyl-fab" aria-label="Putar atau jeda musik">PLAY</button>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Berhasil disalin!</div>
+    <script src="script.js" type="text/javascript" charset="utf-8"></script>
 </body>
 </html>
